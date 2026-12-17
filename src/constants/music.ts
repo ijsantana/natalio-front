@@ -10,9 +10,10 @@ export interface MusicTrack {
  * No dejar entradas con URL vacía: esa pista queda muda y corta la secuencia.
  */
 export const MUSIC_TRACKS: readonly MusicTrack[] = [
-  { title: 'El trato', url: '/eltrato.webm' },
+  { title: 'El trato', url: '/el-trato.webm' },
   { title: 'Te encontré (Acústico)', url: '/te-encontre-acustico.mp3' },
-  { title: 'Sin final', url: '/Sin%20Final.mp3' },
-  { title: 'No te imaginas', url: '/ntvg-no_te_imaginas.mp3' },
-  { title: 'No necesito nada', url: '/No%20Te%20Va%20Gustar%20-%20No%20necesito%20nada.mp3' },
+  { title: 'Sin final', url: '/sin-final.mp3' },
+  { title: 'No te imaginas', url: '/no-te-imaginas.mp3' },
+  { title: 'No necesito nada', url: '/no-necesito-nada.mp3' },
+  { title: 'Difícil (Acústico)', url: '/dificil-acustico.mp3' },
 ]
