@@ -5,9 +5,11 @@ export interface MusicTrack {
 }
 
 /**
- * Pista del reproductor global. Vive en `public/` y se reproduce en bucle.
- * Una URL vacía deja la pista sin audio.
+ * Pistas del reproductor global. Viven en `public/`. Con una sola pista se repite en bucle; con
+ * varias suenan en orden, una tras otra, y después de la última vuelve la primera.
+ * No dejar entradas con URL vacía: esa pista queda muda y corta la secuencia.
  */
 export const MUSIC_TRACKS: readonly MusicTrack[] = [
   { title: 'El trato', url: '/eltrato.webm' },
+  { title: 'Sin final', url: '/Sin%20Final.mp3' },
 ]

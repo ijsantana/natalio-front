@@ -45,13 +45,14 @@ export function useAudioPlayer() {
     }
   }, [state.volume])
 
-  // Al terminar vuelve a arrancar el mismo tema. Se asigna por propiedad (no como atributo JSX)
-  // para que el HTML del servidor y el del cliente coincidan al hidratar.
+  // Con una sola pista se repite en bucle; con varias, `onEnded` pasa a la siguiente y, tras la
+  // última, vuelve a la primera. Se asigna por propiedad (no como atributo JSX) para que el HTML
+  // del servidor y el del cliente coincidan al hidratar.
   useEffect(() => {
     if (audioRef.current) {
-      audioRef.current.loop = Boolean(track?.url)
+      audioRef.current.loop = Boolean(track?.url) && trackCount === 1
     }
-  }, [track?.url])
+  }, [track?.url, trackCount])
 
   // Reproduce o pausa según lo que el usuario quiere; si el navegador lo bloquea espera un gesto.
   useEffect(() => {
@@ -103,6 +104,8 @@ export function useAudioPlayer() {
     preload: 'none' as const,
     onPlay: () => setIsPlaying(true),
     onPause: () => setIsPlaying(false),
+    // Al terminar una pista pasa a la siguiente (el efecto de reproducción la arranca).
+    onEnded: next,
   }
 
   return {
