@@ -1,0 +1,57 @@
+import { GoogleAuthProvider, signInWithPopup, signOut as firebaseSignOut } from 'firebase/auth'
+import { signIn, signOut } from 'next-auth/react'
+import { firebaseAuth } from '@/config/firebase'
+import { APIError } from '@/lib/api/fetchApi'
+import { clearReachedStage } from '@/lib/flow/flow-storage'
+import { registerCurrentUser } from '@/lib/users-api'
+
+export type GoogleSessionResult = { ok: true } | { ok: false; message: string }
+
+export const ACCESS_DENIED_MESSAGE =
+  'Esta cuenta de Google no tiene acceso a Nat. Probá con otra cuenta.'
+
+function messageForRegisterError(error: unknown): string {
+  if (error instanceof APIError && error.status === 403) {
+    return ACCESS_DENIED_MESSAGE
+  }
+  return 'No se pudo registrar tu cuenta en el servidor. Intentá de nuevo.'
+}
+
+/**
+ * Popup de Google (Firebase) → alta idempotente en el worker (`POST /users`) → sesión NextAuth.
+ * El worker aplica la allowlist: si el email no está permitido responde 403 y se cierra la sesión.
+ */
+export async function establishSessionWithGoogle(): Promise<GoogleSessionResult> {
+  const provider = new GoogleAuthProvider()
+  provider.setCustomParameters({ prompt: 'select_account' })
+
+  const { user } = await signInWithPopup(firebaseAuth, provider)
+  const idToken = await user.getIdToken()
+
+  try {
+    await registerCurrentUser({ displayName: user.displayName, avatarUrl: user.photoURL }, idToken)
+  } catch (error) {
+    await firebaseSignOut(firebaseAuth)
+    return { ok: false, message: messageForRegisterError(error) }
+  }
+
+  const result = await signIn('credentials', {
+    firebaseIdToken: idToken,
+    refreshToken: user.refreshToken,
+    redirect: false,
+  })
+
+  if (result.error) {
+    await firebaseSignOut(firebaseAuth)
+    return { ok: false, message: 'No se pudo iniciar sesión con Google.' }
+  }
+
+  return { ok: true }
+}
+
+/** Cierra la sesión de Firebase y la de NextAuth. */
+export async function endSession(): Promise<void> {
+  clearReachedStage()
+  await firebaseSignOut(firebaseAuth)
+  await signOut({ redirectTo: '/login' })
+}

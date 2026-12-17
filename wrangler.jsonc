@@ -1,0 +1,29 @@
+/**
+ * OpenNext (@opennextjs/cloudflare). Plantilla oficial:
+ * https://opennext.js.org/cloudflare/get-started
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nat-front",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2025-03-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": {
+    "binding": "ASSETS",
+    "directory": ".open-next/assets"
+  },
+  "services": [
+    {
+      "binding": "WORKER_SELF_REFERENCE",
+      "service": "nat-front"
+    }
+  ],
+  "observability": {
+    "enabled": true
+  },
+  // Definir USER_WORKER_ORIGIN en el dashboard de este Worker (o en vars por entorno):
+  // URL HTTPS del nat-worker, sin barra final. Ej. https://nat-worker.xxx.workers.dev
+  "vars": {
+    "NEXTJS_ENV": "production"
+  }
+}

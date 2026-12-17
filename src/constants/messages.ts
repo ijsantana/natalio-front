@@ -1,0 +1,87 @@
+/**
+ * Textos y foto de las pantallas del flujo. Se editan solo desde acá (sin UI ni endpoint).
+ */
+
+/** Mensaje de la pantalla de inicio. Los párrafos se separan con una línea en blanco. */
+export const WELCOME_MESSAGE = `Hola Nati!!
+
+Sé que esto es lo más loco y nerd que hice jamás en mi vida, y por algo lo hice, porque no quiero que te quedes con ese enojo, no quiero que estés mal, y sobretodo quiero volver a escuchar esa risa de chanchito… Y ojalá sirva para que sigas conociendo esta nueva versión mía, te haga creer en mí y ayude a sanar los errores que cometí hace un año y que aún me duele leerlos…
+
+Bienvenida al sitio oficial de Natalia Varela (Derechos reservados) jajaja… Solo espero que te guste, te distraiga un poco de todo y que seas feliz!!! Para poder ingresar primero vas a tener que resolver una Trivia, y si la superas vas a poder acceder al sitio.`
+
+/**
+ * URL pública (R2) de la foto de inicio. Subir la foto a mano al bucket y pegar la URL.
+ * Vacía: la pantalla muestra un marco de reemplazo.
+ */
+export const HOME_PHOTO_URL = '/Foto_portada.png'
+
+/** Texto debajo de la foto de inicio, antes de los botones. */
+export const HOME_INSTRUCTIONS_MESSAGE =
+  'Para ingresar haz clic en Acceder, si prefieres huir haz clic en salir.'
+
+/** Texto que aparece en el lugar del botón "Salir" cuando desaparece. */
+export const HOME_DONT_RUN_MESSAGE = 'No huyas...'
+
+/** Texto alternativo de la foto de inicio. */
+export const HOME_PHOTO_ALT = 'Nosotros'
+
+/**
+ * Imagen del header, visible en todas las pantallas (incluido el login). Puede ser la URL pública
+ * de R2 o una ruta de `public/` (ej. '/header.png'). Vacía: se muestra un marco de reemplazo.
+ */
+export const HEADER_IMAGE_URL = '/vaca.PNG'
+
+/** Título fijo del header, visible en todas las pantallas. */
+export const APP_TITLE = 'Natalio-App'
+
+/** Texto alternativo de la imagen del header. */
+export const HEADER_IMAGE_ALT = 'Vaquita de peluche'
+
+/** Título grande de la pantalla final de perdón. */
+export const FINAL_CONGRATS_MESSAGE = 'Felicitaciones!!! Completaste la trivia!!'
+
+/** Texto debajo del título (debe terminar en "¿me perdonas?"). */
+export const FINAL_PROMPT_MESSAGE =
+  'Para acceder tienes que responder la siguiente pregunta: ¿Me perdonas por ser tan boludo y cobarde?'
+
+/** Mensaje del espacio compartido. Los párrafos se separan con una línea en blanco. */
+export const FINAL_MESSAGE = `Bienvenida al Sitio!! 
+
+Me da un poco de vergüenza esto que acabo de hacer jajajaj, pero es una forma de manifestarte lo que me pasa cuando te veo o te pienso, me salen estas ideas locas, y pueden salir muchas mas… Realmente me gusta esta nueva versión mía, más sensible, abierto y sorpresivo… así que, gracias por potenciarme…
+
+Esta web la armé como respuesta a tu carta… Estos días la volví a leer una y otra vez… Duele cada palabra de la carta, y duele mucho más con todo lo que me vino pasando... Literal me cagaste a patadas estando en el piso jajaja… Pero no quiero ir a ese punto, ni hacer foco en eso, ni reclamarte nada. Te prometí que iba a cuidar esto, quiero cuidar el amor que nos queda, y planeo seguir firme con eso aunque estemos juntos o distanciados… 
+
+Sólo quería decirte que me dolió cada reclamo que me escribiste, pero sobretodo los de hace un año, los cuales siempre quise olvidar e intentar remediar… Son esos errores los que nos llevaron a este punto, todo lo que pasó después fue solo una consecuencia de haber huido y ocultar lo que nos pasaba… Aún cargo con esa culpa y se que la voy a cargar el resto de mi vida… Mi intención todo este tiempo fue tratar de recomponer la relación, que vuelvas a confiar en mí, que superes esos miedos que yo mismo te generé, y que finalmente logres perdonarme, pero con el corazón. Aún no sé porque tomé esas decisiones en el pasado, me dejé llevar por la depresión y tapar lo que me pasaba huyendo, sin darme cuenta del daño que te estaba haciendo y a mí también...
+
+Mi intención con este regalo no es para que lo volvamos a intentar, sé que tomaste una decisión y tengo que aceptarla por más que duela.. Sino que mi intención es que me creas en todo lo que te digo, en remediar mis errores del pasado y en quitarte ese enojo generado por todo lo que te está pasando. Sé que esa carta fue una consecuencia de todo lo que te pasa, de tantas confusiones, y que la vida te está golpeando una y otra vez, y tengo la percepción que con esta carta buscaste descargar todo tu enojo en mí y terminaste explotando removiendo un montón de cosas del pasado que venías tapando… Entiendo que aún no sanen, pero sabes que hace meses busco remediar y que superes esos errores de 2025…
+
+Estos últimos meses dejé todo para que me creyeras, sufrí sabiendo que te estaba perdiendo, pero ni así me bajaba del barco… Muchas veces omití situaciones que me dolieron, pero las omitía porque siempre tuve un mismo objetivo, que vuelvas a confiar en mí y olvides el pasado (que claramente no lo superas aún jaja). Siempre quise que volvamos a desconectar como esa última noche en paranoli/babylon, no me la olvido jamás… Esa noche volvimos a 2025.. Pero bueno, el fin de mi web es que estés bien, te distraigas un rato, te rías y te sigas sorprendiendo de mis locuras… Solo espero haberte robado una sonrisa de chancho y un llanto de felicidad…
+
+Sé que tenes una decisión tomada con esa carta… Duele pensarlo, duele perderte, pero me quedo con que todo esto me sirvió de aprendizaje, sirvió para redescubrirme, sirvió para que deje de ser esa persona superficial a la que todas las balas le rebotaban, pero sobretodo, me sirvió para ser mejor persona y no voy a cambiarlo, no quiero volver a ser esa persona del pasado, amo lo que soy ahora y siento que me reencontré… Sólo espero que esta web sirva para que un día me perdones de verdad, con el corazón y si me lo decís en persona mejor, no importa si es en un año o dos… 
+
+No sé si aún me seguís amando o no, pero no quiero que esa luz se apague.. quiero seguirte cruzando y que se me erice la piel… Gracias por hacerme tan feliz, y gracias por ayudarme a redescubrirme!!  
+
+Me quedo con todos los recuerdos, momentos, risas, llantos.. Por eso acá abajo cargué algunas fotos, pero vos también podes subir las fotos o videos que quieras recordar y revivir cada vez que ingreses al sitio. También hay un chat donde podemos recordar momentos, sentimientos o simplemente dejarnos un mensaje…  La web va a estar ahí cada vez que quieras releerla, ver recuerdos, agregar fotos o simplemente dejarme un mensaje… Lo que sí, primero está la trivia jajaja… 
+
+Espero haberte sorprendido
+
+No te des una idea lo que te quiero! Y gracias por alegrarme el día preguntándome como me fue en el doc…`
+
+/** Texto entre la galería de fotos y el calendario de planes. */
+export const CALENDAR_INTRO_MESSAGE =
+  'Si en algún momento futuro necesitas verme, o simplemente distraerte, solo tenes que crear un nuevo plan y ahí voy a estar.'
+
+/** Texto justo antes del botón de la encuesta de satisfacción. */
+export const SURVEY_INTRO_MESSAGE =
+  'Al finalizar puedes completar la encuesta de satisfacción. Si necesitas contactar a atención al cliente o simplemente dejar un mensaje, puedes abrir el chat.'
+
+/** Texto justo debajo del botón de la encuesta de satisfacción (`\n` = salto de línea). */
+export const SURVEY_OUTRO_MESSAGE =
+  'Gracias por visitar el sitio oficial de Natalia!! Espero que te haya gustado!!\nTe quiero y espero verte nuevamente en la web!!'
+
+/** Modal de confirmación. */
+export const CONFIRM_TITLE = '¿Estás segura?'
+export const CONFIRM_YES_LABEL = 'Sí'
+export const CONFIRM_NO_LABEL = 'No'
+/** Texto en que se transforma el "No" al posar el cursor. */
+export const CONFIRM_NO_HOVER_LABEL = 'Sí, obvio'
