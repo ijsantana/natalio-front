@@ -21,9 +21,10 @@
   "observability": {
     "enabled": true
   },
-  // Definir USER_WORKER_ORIGIN en el dashboard de este Worker (o en vars por entorno):
-  // URL HTTPS del nat-worker, sin barra final. Ej. https://nat-worker.xxx.workers.dev
+  // USER_WORKER_ORIGIN: URL absoluta (con https://) del backend, sin barra final.
+  // Se deja acá (no es secreto) para que `wrangler deploy` no la borre del dashboard.
   "vars": {
-    "NEXTJS_ENV": "production"
+    "NEXTJS_ENV": "production",
+    "USER_WORKER_ORIGIN": "https://natalio-worker.ijmsantana.workers.dev"
   }
 }

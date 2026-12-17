@@ -6,13 +6,29 @@ type RouteContext = { params: Promise<{ path?: string[] }> }
 /** Base del nat-worker (`/api/v1` se arma con el path). */
 function resolveWorkerBase(): string | NextResponse {
   const raw = process.env.USER_WORKER_ORIGIN?.trim()
-  if (raw) return raw.replace(/\/$/, '')
+  if (raw) {
+    // Debe ser una URL absoluta con esquema (https://…); si no, `new URL` revienta con un 500 mudo.
+    try {
+      const { protocol } = new URL(raw)
+      if (protocol !== 'http:' && protocol !== 'https:') throw new Error('esquema no soportado')
+    } catch {
+      return NextResponse.json(
+        {
+          error:
+            'USER_WORKER_ORIGIN inválido: debe ser una URL absoluta con https://, sin comillas ni barra final.',
+        },
+        { status: 503 },
+      )
+    }
+    return raw.replace(/\/$/, '')
+  }
 
   // En Cloudflare este var viene de wrangler / dashboard; sin él no podemos proxy en prod.
   if (process.env.NEXTJS_ENV === 'production') {
     return NextResponse.json(
       {
-        error: 'USER_WORKER_ORIGIN no configurado: definilo en vars/secrets del Worker nat-front.',
+        error:
+          'USER_WORKER_ORIGIN no configurado: definilo en vars/secrets del Worker natalio-front.',
       },
       { status: 503 },
     )
@@ -53,7 +69,15 @@ async function proxy(request: NextRequest, context: RouteContext): Promise<Respo
     Object.assign(init, { duplex: 'half' as const })
   }
 
-  const upstream = await fetch(dest, init)
+  let upstream: Response
+  try {
+    upstream = await fetch(dest, init)
+  } catch {
+    return NextResponse.json(
+      { error: `No se pudo contactar al backend (${dest.origin}).` },
+      { status: 502 },
+    )
+  }
   const outHeaders = new Headers(upstream.headers)
   outHeaders.delete('content-encoding')
   outHeaders.delete('content-length')
