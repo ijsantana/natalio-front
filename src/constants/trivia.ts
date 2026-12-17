@@ -26,9 +26,9 @@ export const TRIVIA_QUESTIONS: TriviaQuestion[] = [
     id: 2,
     question: '¿Qué fue lo que más aprendí de vos?',
     options: opts(
-      'A ser mejor persona y expresar mis sentimientos',
+      'A ser mejor persona y abrirme',
       'Etapas del Ciclo Menstrual',
-      'A abrazar y dar la mano',
+      'Los signos del zodíaco',
       'Todas las anteriores',
     ),
     correctOptionId: 'd',
@@ -70,7 +70,7 @@ export const TRIVIA_QUESTIONS: TriviaQuestion[] = [
       'Que invierta en Bitcoin',
       'Que te abrace y de la mano más seguido',
       'Que no diga tantas boludeces',
-      'Que juegue de doble cinco',
+      'Que coma más fruta',
     ),
     correctOptionId: 'b',
   },
@@ -93,8 +93,7 @@ export const TRIVIA_QUESTIONS: TriviaQuestion[] = [
   },
   {
     id: 11,
-    question:
-      '¿Quién se llevó todos los premios al boludo/a del año?',
+    question: '¿Quién se llevó todos los premios al boludo/a del año?',
     options: opts('Pepino', 'Natalia', 'Piscu', 'Nacho'),
     correctOptionId: 'd',
   },
