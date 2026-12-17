@@ -4,7 +4,7 @@ const MB = 1024 * 1024
 
 /** Mismos límites y MIME que el worker (`utils/file-upload.ts`); el worker es quien manda. */
 export const MAX_PHOTO_BYTES = 10 * MB
-export const MAX_VIDEO_BYTES = 50 * MB
+export const MAX_VIDEO_BYTES = 100 * MB
 
 const KIND_BY_MIME: Record<string, FileKind | undefined> = {
   'image/jpeg': 'photo',

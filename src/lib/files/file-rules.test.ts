@@ -21,11 +21,11 @@ describe('validateGalleryFile', () => {
     expect(validateGalleryFile(file('', 10))).toContain('tipo no permitido')
   })
 
-  it('rechaza vacíos y excesos de tamaño (10 MB fotos, 50 MB videos)', () => {
+  it('rechaza vacíos y excesos de tamaño (10 MB fotos, 100 MB videos)', () => {
     expect(validateGalleryFile(file('image/png', 0))).toContain('vacío')
     expect(validateGalleryFile(file('image/png', MAX_PHOTO_BYTES + 1))).toContain('10 MB')
     expect(validateGalleryFile(file('video/mp4', MAX_PHOTO_BYTES + 1))).toBeNull()
-    expect(validateGalleryFile(file('video/mp4', MAX_VIDEO_BYTES + 1))).toContain('50 MB')
+    expect(validateGalleryFile(file('video/mp4', MAX_VIDEO_BYTES + 1))).toContain('100 MB')
   })
 })
 
