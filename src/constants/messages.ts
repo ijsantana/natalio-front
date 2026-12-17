@@ -57,19 +57,19 @@ Mi intención con este regalo no es para que lo volvamos a intentar, sé que tom
 
 Estos últimos meses dejé todo para que me creyeras, sufrí sabiendo que te estaba perdiendo, pero ni así me bajaba del barco… Muchas veces omití situaciones que me dolieron, pero las omitía porque siempre tuve un mismo objetivo, que vuelvas a confiar en mí y olvides el pasado (que claramente no lo superas aún jaja). Siempre quise que volvamos a desconectar como esa última noche en paranoli/babylon, no me la olvido jamás… Esa noche volvimos a 2025.. Pero bueno, el fin de mi web es que estés bien, te distraigas un rato, te rías y te sigas sorprendiendo de mis locuras… Solo espero haberte robado una sonrisa de chancho y un llanto de felicidad…
 
-Sé que tenes una decisión tomada con esa carta… Duele pensarlo, duele perderte, pero me quedo con que todo esto me sirvió de aprendizaje, sirvió para redescubrirme, sirvió para que deje de ser esa persona superficial a la que todas las balas le rebotaban, pero sobretodo, me sirvió para ser mejor persona y no voy a cambiarlo, no quiero volver a ser esa persona del pasado, amo lo que soy ahora y siento que me reencontré… Sólo espero que esta web sirva para que un día me perdones de verdad, con el corazón y si me lo decís en persona mejor, no importa si es en un año o dos… 
+Sé que tenes una decisión tomada con esa carta… Duele pensarlo, duele perderte, pero me quedo con que todo esto me sirvió de aprendizaje, sirvió para redescubrirme, sirvió para que deje de ser esa persona superficial a la que todas las balas le rebotaban, pero sobretodo, me sirvió para ser mejor persona y no voy a cambiarlo, no quiero volver a ser esa persona del pasado, amo lo que soy ahora y siento que me reencontré… Sólo espero que esta web sirva para que un día me perdones de verdad, con el corazón y si me lo decís en persona mejor, no importa si es en un año o dos… Solo pensalo y decimelo...
 
-No sé si aún me seguís amando o no, pero no quiero que esa luz se apague.. quiero seguirte cruzando y que se me erice la piel… Gracias por hacerme tan feliz, y gracias por ayudarme a redescubrirme!!  
+No sé si aún me seguís amando o no, pero no quiero que esa luz se apague.. quiero seguirte cruzando y que se me erice la piel… Gracias por hacerme tan feliz, y perdón por haber tirado todo a la basura... Lo tenemos todo para formar algo hermoso, y yo lo arruiné. Traté de arreglarlo, pero no alcanzó... Si un día queres seguir conociendo esta nueva versión mía, sabes donde encontrarme...
 
 Me quedo con todos los recuerdos, momentos, risas, llantos.. Por eso acá abajo cargué algunas fotos, pero vos también podes subir las fotos o videos que quieras recordar y revivir cada vez que ingreses al sitio. También hay un chat donde podemos recordar momentos, sentimientos o simplemente dejarnos un mensaje…  La web va a estar ahí cada vez que quieras releerla, ver recuerdos, agregar fotos o simplemente dejarme un mensaje… Lo que sí, primero está la trivia jajaja… 
 
-Espero haberte sorprendido
+Espero haberte sorprendido, y espero que te haga perder el miedo y el enojo que acumulaste todos estos meses...
 
 No te des una idea lo que te quiero! Y gracias por alegrarme el día preguntándome como me fue en el doc…`
 
 /** Texto entre la galería de fotos y el calendario de planes. */
 export const CALENDAR_INTRO_MESSAGE =
-  'Si en algún momento futuro necesitas verme, o simplemente distraerte, solo tenes que crear un nuevo plan y ahí voy a estar.'
+  'Si volves a confiar en mí y en algún momento futuro necesitas verme, o simplemente distraerte, solo tenes que crear un nuevo plan y ahí voy a estar.'
 
 /** Texto justo antes del botón de la encuesta de satisfacción. */
 export const SURVEY_INTRO_MESSAGE =
