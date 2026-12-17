@@ -45,7 +45,7 @@ export const FINAL_PROMPT_MESSAGE =
   'Para acceder tienes que responder la siguiente pregunta: ¿Me perdonas por ser tan boludo y cobarde?'
 
 /** Mensaje del espacio compartido. Los párrafos se separan con una línea en blanco. */
-export const FINAL_MESSAGE = `Bienvenida al Sitio!! 
+export const FINAL_MESSAGE = `Bienvenida Nati!!! 
 
 Me da un poco de vergüenza esto que acabo de hacer jajajaj, pero es una forma de manifestarte lo que me pasa cuando te veo o te pienso, me salen estas ideas locas, y pueden salir muchas mas… Realmente me gusta esta nueva versión mía, más sensible, abierto y sorpresivo… así que, gracias por potenciarme…
 
