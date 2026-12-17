@@ -14,4 +14,5 @@ export const MUSIC_TRACKS: readonly MusicTrack[] = [
   { title: 'Te encontré (Acústico)', url: '/te-encontre-acustico.mp3' },
   { title: 'Sin final', url: '/Sin%20Final.mp3' },
   { title: 'No te imaginas', url: '/ntvg-no_te_imaginas.mp3' },
+  { title: 'No necesito nada', url: '/No%20Te%20Va%20Gustar%20-%20No%20necesito%20nada.mp3' },
 ]
