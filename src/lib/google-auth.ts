@@ -43,7 +43,8 @@ export async function establishSessionWithGoogle(): Promise<GoogleSessionResult>
 
   if (result.error) {
     await firebaseSignOut(firebaseAuth)
-    return { ok: false, message: 'No se pudo iniciar sesión con Google.' }
+    // `result.error` distingue p. ej. Configuration (falta AUTH_SECRET) de CredentialsSignin.
+    return { ok: false, message: `No se pudo iniciar sesión con Google (${result.error}).` }
   }
 
   return { ok: true }

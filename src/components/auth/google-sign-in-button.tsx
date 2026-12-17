@@ -44,8 +44,14 @@ export function GoogleSignInButton({ onSuccess, onError }: GoogleSignInButtonPro
       } else {
         onError(result.message)
       }
-    } catch {
-      onError('No se pudo iniciar sesión con Google.')
+    } catch (error) {
+      // Firebase deja el motivo en `error.code` (p. ej. auth/unauthorized-domain).
+      const code = (error as { code?: unknown } | null)?.code
+      onError(
+        typeof code === 'string'
+          ? `No se pudo iniciar sesión con Google (${code}).`
+          : 'No se pudo iniciar sesión con Google.',
+      )
     } finally {
       setIsLoading(false)
     }
