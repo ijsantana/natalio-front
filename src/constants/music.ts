@@ -11,5 +11,6 @@ export interface MusicTrack {
  */
 export const MUSIC_TRACKS: readonly MusicTrack[] = [
   { title: 'El trato', url: '/eltrato.webm' },
+  { title: 'Te encontré (Acústico)', url: '/te-encontre-acustico.mp3' },
   { title: 'Sin final', url: '/Sin%20Final.mp3' },
 ]
