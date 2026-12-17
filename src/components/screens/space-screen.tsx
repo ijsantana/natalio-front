@@ -13,11 +13,13 @@ import {
   SURVEY_INTRO_MESSAGE,
   SURVEY_OUTRO_MESSAGE,
 } from '@/constants/messages'
+import { useRecordSpaceVisit } from '@/hooks/visits/use-record-space-visit'
 
 /**
  * Pantalla final: mensaje, galería, texto, calendario de planes, encuesta de satisfacción y chat.
  */
 export function SpaceScreen() {
+  useRecordSpaceVisit()
   const [chatOpen, setChatOpen] = useState(false)
   const [surveyOpen, setSurveyOpen] = useState(false)
 
