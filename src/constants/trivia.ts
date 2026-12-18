@@ -101,3 +101,6 @@ export const TRIVIA_QUESTIONS: TriviaQuestion[] = [
 
 /** Mensaje al fallar (la trivia vuelve a la primera pregunta). */
 export const TRIVIA_WRONG_MESSAGE = 'Le pifiaste. Toca arrancar de vuelta jaja.'
+
+/** Mensaje al completar todas las preguntas (trivia opcional desde /espacio). */
+export const TRIVIA_SUCCESS_MESSAGE = '¡La completaste con éxito!'

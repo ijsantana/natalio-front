@@ -39,6 +39,13 @@ export function formatMessageTime(iso: string, now: Date = new Date()): string {
   return format(date, sameDay ? 'HH:mm' : 'dd/MM HH:mm', opts)
 }
 
+/** Fecha y hora completas (`dd/MM/yyyy HH:mm`) en hora de Buenos Aires. */
+export function formatPublicationDateTime(iso: string): string {
+  const date = new Date(iso)
+  if (Number.isNaN(date.getTime())) return ''
+  return format(date, 'dd/MM/yyyy HH:mm', { in: tz(APP_TIME_ZONE) })
+}
+
 export interface ViewportMetrics {
   height: number
   offsetTop: number

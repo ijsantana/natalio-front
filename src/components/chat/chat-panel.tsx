@@ -65,13 +65,31 @@ export function ChatPanel({
   const lastMessage = messages?.at(-1)
   const lastKey = lastMessage ? `${messages?.length}:${lastMessage.id}` : ''
 
-  // Sigue al último mensaje si estaba al fondo o si el último lo escribí yo.
-  useEffect(() => {
+  const scrollToEnd = () => {
     const list = listRef.current
     if (!list) return
+    list.scrollTop = list.scrollHeight
+  }
+
+  // Al abrir: siempre arranca al final (últimos mensajes visibles).
+  useEffect(() => {
+    if (!open) return
+    nearBottomRef.current = true
+    // Doble rAF: espera a que el Dialog y la lista midan bien la altura.
+    const id = requestAnimationFrame(() => {
+      requestAnimationFrame(scrollToEnd)
+    })
+    return () => cancelAnimationFrame(id)
+  }, [open])
+
+  // Sigue al último mensaje si estaba al fondo o si el último lo escribí yo.
+  useEffect(() => {
+    if (!open) return
     const mine = lastMessage?.userId != null && lastMessage.userId === user?.id
     if (nearBottomRef.current || mine) {
-      list.scrollTop = list.scrollHeight
+      // Tras cargar / pintar mensajes la altura crece: scrollear en el siguiente frame.
+      const id = requestAnimationFrame(scrollToEnd)
+      return () => cancelAnimationFrame(id)
     }
   }, [lastKey, lastMessage?.userId, user?.id, open])
 

@@ -7,7 +7,7 @@ export const WELCOME_MESSAGE = `Hola Nati!!
 
 Sé que esto es lo más loco y nerd que hice jamás en mi vida, y por algo lo hice, porque no quiero que te quedes con ese enojo, no quiero que estés mal, y sobretodo quiero volver a escuchar esa risa de chanchito… Y ojalá sirva para que sigas conociendo esta nueva versión mía, te haga creer en mí y ayude a sanar los errores que cometí hace un año y que aún me duele leerlos…
 
-Bienvenida al sitio oficial de Natalia Varela (Derechos reservados) jajaja… Solo espero que te guste, te distraiga un poco de todo y que seas feliz!!! Para poder ingresar primero vas a tener que resolver una Trivia, y si la superas vas a poder acceder al sitio.`
+Bienvenida al sitio oficial de Natalia Varela (Derechos reservados) jajaja… Solo espero que te guste, te distraiga un poco de todo y que seas feliz!!! Para ingresar hacé clic en Acceder.`
 
 /**
  * URL pública (R2) de la foto de inicio. Subir la foto a mano al bucket y pegar la URL.
@@ -37,14 +37,38 @@ export const APP_TITLE = 'Natalio-App'
 /** Texto alternativo de la imagen del header. */
 export const HEADER_IMAGE_ALT = 'Vaquita de peluche'
 
-/** Título grande de la pantalla final de perdón. */
-export const FINAL_CONGRATS_MESSAGE = 'Felicitaciones!!! Completaste la trivia!!'
+/** Título grande de la pantalla de perdón (antes de entrar al espacio). */
+export const FINAL_CONGRATS_MESSAGE = 'Antes de entrar…'
 
 /** Texto debajo del título (debe terminar en "¿me perdonas?"). */
 export const FINAL_PROMPT_MESSAGE =
   'Para acceder tienes que responder la siguiente pregunta: ¿Me perdonas por ser tan boludo y cobarde?'
 
-/** Mensaje del espacio compartido. Los párrafos se separan con una línea en blanco. */
+/** Texto del botón en /espacio que abre la trivia. */
+export const TRIVIA_BUTTON_LABEL = 'Trivia'
+
+/**
+ * Mensaje de bienvenida visible en /espacio (misma tipografía/ancho que la carta).
+ * Los párrafos se separan con una línea en blanco.
+ */
+export const INITIAL_MESSAGE = `Bienvenida Nati!!!
+
+Este es tu propio Sitio. Reordené toda la web para que sea más fácil de usar e interactiva.
+
+En esta web vas a encontrar mi respuesta a tu carta, fotos y videos, publicaciones, la trivia, y hasta un chat para compartir mensajes.
+
+Podes leer todas las veces que quieras la respuesta a tu carta y resolver la trivia.`
+
+/** Texto del botón que abre el modal con la carta. */
+export const LETTER_BUTTON_LABEL = 'Respuesta a tu Carta'
+
+/** Título del modal de la carta. */
+export const LETTER_DIALOG_TITLE = 'Respuesta a tu Carta'
+
+/**
+ * Carta larga: se muestra en un modal desde /espacio.
+ * Los párrafos se separan con una línea en blanco.
+ */
 export const FINAL_MESSAGE = `Bienvenida Nati!!! 
 
 Me da un poco de vergüenza esto que acabo de hacer jajajaj, pero es una forma de manifestarte lo que me pasa cuando te veo o te pienso, me salen estas ideas locas, y pueden salir muchas mas… Realmente me gusta esta nueva versión mía, más sensible, abierto y sorpresivo… así que, gracias por potenciarme…
@@ -66,6 +90,10 @@ Me quedo con todos los recuerdos, momentos, risas, llantos.. Por eso acá abajo 
 Espero haberte sorprendido, y espero que te haga perder el miedo y el enojo que acumulaste todos estos meses... ¿Está bien tener miedo a que pasará?, yo creo que sí... El tema es que ese miedo no decida por nosotros...
 
 No te des una idea lo que te quiero! Y gracias por alegrarme el día preguntándome como me fue en el doc…`
+
+/** Texto justo antes de la sección de publicaciones. */
+export const PUBLICATION_INTRO_MESSAGE =
+  'Acá podés subir publicaciones dejando una imagen junto con un mensaje, anécdota, problema que quieras descargar, o cualquier cosa que vos quieras compartirme. Este espacio lo armé porque no nos tenemos en instagram jajaja...'
 
 /** Texto entre la galería de fotos y el calendario de planes. */
 export const CALENDAR_INTRO_MESSAGE =

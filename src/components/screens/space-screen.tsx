@@ -1,41 +1,72 @@
 'use client'
 
 import { MessageCircle } from 'lucide-react'
+import Link from 'next/link'
 import { useState } from 'react'
 import { CalendarSection } from '@/components/calendar/calendar-section'
 import { ChatPanel } from '@/components/chat/chat-panel'
 import { GalleryCarousel } from '@/components/gallery/gallery-carousel'
+import { PublicationsSection } from '@/components/publications/publications-section'
+import { HandwrittenMessage } from '@/components/space/handwritten-message'
+import { LetterDialog } from '@/components/space/letter-dialog'
 import { SurveyDialog } from '@/components/survey/survey-dialog'
 import { Button } from '@/components/ui/button'
 import {
   CALENDAR_INTRO_MESSAGE,
-  FINAL_MESSAGE,
+  INITIAL_MESSAGE,
+  LETTER_BUTTON_LABEL,
+  PUBLICATION_INTRO_MESSAGE,
   SURVEY_INTRO_MESSAGE,
   SURVEY_OUTRO_MESSAGE,
+  TRIVIA_BUTTON_LABEL,
 } from '@/constants/messages'
+import { TRIVIA_PATH } from '@/lib/flow/flow-stages'
 import { useRecordSpaceVisit } from '@/hooks/visits/use-record-space-visit'
 
 /**
- * Pantalla final: mensaje, galería, texto, calendario de planes, encuesta de satisfacción y chat.
+ * Pantalla final: bienvenida, carta en modal, galería, publicaciones, calendario, encuesta y chat.
  */
 export function SpaceScreen() {
   useRecordSpaceVisit()
   const [chatOpen, setChatOpen] = useState(false)
   const [surveyOpen, setSurveyOpen] = useState(false)
+  const [letterOpen, setLetterOpen] = useState(false)
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-4 sm:p-6">
-      <section data-slot="final-message" aria-label="Mensaje final">
-        <div className="font-handwritten mx-auto flex w-full max-w-[33rem] flex-col gap-4 text-justify text-2xl leading-snug hyphens-auto">
-          {FINAL_MESSAGE.split('\n\n').map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
+      <section
+        data-slot="initial-message"
+        aria-label="Bienvenida"
+        className="flex flex-col items-center gap-4"
+      >
+        <HandwrittenMessage text={INITIAL_MESSAGE} />
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Button type="button" onClick={() => setLetterOpen(true)}>
+            {LETTER_BUTTON_LABEL}
+          </Button>
+          <Button type="button" variant="outline" asChild>
+            <Link href={TRIVIA_PATH}>{TRIVIA_BUTTON_LABEL}</Link>
+          </Button>
         </div>
       </section>
 
+      {/* Separador entre las publicaciones y el texto del calendario. */}
+      <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
+
       <GalleryCarousel />
 
-      {/* Separador entre las fotos y el texto del calendario. */}
+      {/* Separador entre la galería y el intro de publicaciones. */}
+      <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
+
+      <section data-slot="publication-intro" aria-label="Texto de publicaciones">
+        <p className="font-handwritten text-center text-2xl text-balance">
+          {PUBLICATION_INTRO_MESSAGE}
+        </p>
+      </section>
+
+      <PublicationsSection />
+
+      {/* Separador entre las publicaciones y el texto del calendario. */}
       <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
 
       <section data-slot="calendar-intro" aria-label="Texto del calendario">
@@ -73,6 +104,7 @@ export function SpaceScreen() {
 
       <ChatPanel open={chatOpen} onOpenChange={setChatOpen} />
       <SurveyDialog open={surveyOpen} onOpenChange={setSurveyOpen} />
+      <LetterDialog open={letterOpen} onOpenChange={setLetterOpen} />
     </main>
   )
 }

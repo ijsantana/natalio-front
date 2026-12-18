@@ -8,24 +8,22 @@ import {
 } from './flow-stages'
 
 describe('flow-stages', () => {
-  it('no permite entrar a una etapa posterior sin completar la anterior', () => {
-    expect(canAccessStage('inicio', 'trivia')).toBe(false)
-    expect(canAccessStage('trivia', 'perdon')).toBe(false)
+  it('no deja saltar etapas', () => {
+    expect(canAccessStage('inicio', 'perdon')).toBe(false)
     expect(canAccessStage('perdon', 'espacio')).toBe(false)
   })
 
-  it('permite la etapa alcanzada y las anteriores', () => {
+  it('deja volver a etapas ya alcanzadas', () => {
     expect(canAccessStage('perdon', 'perdon')).toBe(true)
     expect(canAccessStage('espacio', 'inicio')).toBe(true)
   })
 
-  it('completar una etapa desbloquea solo la siguiente', () => {
-    expect(reachedAfterCompleting('inicio', 'inicio')).toBe('trivia')
-    expect(reachedAfterCompleting('trivia', 'trivia')).toBe('perdon')
+  it('al completar desbloquea la siguiente', () => {
+    expect(reachedAfterCompleting('inicio', 'inicio')).toBe('perdon')
     expect(reachedAfterCompleting('perdon', 'perdon')).toBe('espacio')
   })
 
-  it('completar una etapa vieja no hace retroceder el avance', () => {
+  it('no retrocede si ya se había llegado más lejos', () => {
     expect(reachedAfterCompleting('perdon', 'inicio')).toBe('perdon')
     expect(reachedAfterCompleting('espacio', 'espacio')).toBe('espacio')
   })
@@ -35,8 +33,9 @@ describe('flow-stages', () => {
     expect(nextStage('espacio')).toBeNull()
   })
 
-  it('parseStoredStage ignora valores inválidos', () => {
+  it('parseStoredStage ignora valores inválidos y mapea trivia legacy', () => {
     expect(parseStoredStage('perdon')).toBe('perdon')
+    expect(parseStoredStage('trivia')).toBe('perdon')
     expect(parseStoredStage('hack')).toBe(FIRST_STAGE)
     expect(parseStoredStage(null)).toBe(FIRST_STAGE)
   })

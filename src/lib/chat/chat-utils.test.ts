@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { ChatMessage } from '@/types/message.types'
-import { computeSheetLayout, formatMessageTime, lastRealId, mergeMessages } from './chat-utils'
+import {
+  computeSheetLayout,
+  formatMessageTime,
+  formatPublicationDateTime,
+  lastRealId,
+  mergeMessages,
+} from './chat-utils'
 
 const msg = (id: number, extra: Partial<ChatMessage> = {}): ChatMessage => ({
   id,
@@ -54,6 +60,16 @@ describe('formatMessageTime', () => {
 
   it('fecha inválida → vacío', () => {
     expect(formatMessageTime('nope', now)).toBe('')
+  })
+})
+
+describe('formatPublicationDateTime', () => {
+  it('siempre muestra día/mes/año y hora en Buenos Aires', () => {
+    expect(formatPublicationDateTime('2027-03-10T12:30:00Z')).toBe('10/03/2027 09:30')
+  })
+
+  it('fecha inválida → vacío', () => {
+    expect(formatPublicationDateTime('nope')).toBe('')
   })
 })
 

@@ -1,14 +1,16 @@
-/** Etapas del flujo lineal, en orden. */
-export const FLOW_STAGES = ['inicio', 'trivia', 'perdon', 'espacio'] as const
+/** Etapas del flujo lineal, en orden. La trivia ya no es etapa: se abre desde /espacio. */
+export const FLOW_STAGES = ['inicio', 'perdon', 'espacio'] as const
 
 export type FlowStage = (typeof FLOW_STAGES)[number]
 
 export const FLOW_STAGE_PATHS: Record<FlowStage, string> = {
   inicio: '/inicio',
-  trivia: '/trivia',
   perdon: '/perdon',
   espacio: '/espacio',
 }
+
+/** Ruta de la trivia (fuera del flujo lineal; requiere haber llegado a /espacio). */
+export const TRIVIA_PATH = '/trivia'
 
 export const FIRST_STAGE: FlowStage = FLOW_STAGES[0]
 
@@ -16,8 +18,15 @@ export function isFlowStage(value: unknown): value is FlowStage {
   return typeof value === 'string' && (FLOW_STAGES as readonly string[]).includes(value)
 }
 
-/** Etapa alcanzada guardada en sessionStorage; cualquier valor inválido vuelve al inicio. */
+/**
+ * Etapa alcanzada guardada en sessionStorage.
+ * Valores inválidos vuelven al inicio. `trivia` legacy se mapea a `perdon`
+ * (antes la trivia era la etapa intermedia).
+ */
 export function parseStoredStage(raw: string | null | undefined): FlowStage {
+  if (raw === 'trivia') {
+    return 'perdon'
+  }
   return isFlowStage(raw) ? raw : FIRST_STAGE
 }
 

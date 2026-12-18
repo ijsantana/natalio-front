@@ -1,20 +1,43 @@
 'use client'
 
+import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
-import { TRIVIA_QUESTIONS, TRIVIA_WRONG_MESSAGE, type TriviaOptionId } from '@/constants/trivia'
+import {
+  TRIVIA_QUESTIONS,
+  TRIVIA_SUCCESS_MESSAGE,
+  TRIVIA_WRONG_MESSAGE,
+  type TriviaOptionId,
+} from '@/constants/trivia'
+import { FLOW_STAGE_PATHS } from '@/lib/flow/flow-stages'
 import { evaluateAnswer } from '@/lib/trivia/trivia-progress'
 import { cn } from '@/lib/utils'
-import { useFlow } from '@/providers/flow-provider'
 
 export function TriviaScreen() {
-  const { completeStage } = useFlow()
+  const router = useRouter()
   const [index, setIndex] = useState(0)
   const [selected, setSelected] = useState<TriviaOptionId | null>(null)
   const [showWrong, setShowWrong] = useState(false)
+  const [completed, setCompleted] = useState(false)
 
   const question = TRIVIA_QUESTIONS[index]
+
+  if (completed) {
+    return (
+      <main className="flex flex-1 items-center justify-center p-4 sm:p-6">
+        <Card className="w-full max-w-md items-center gap-6 p-6 text-center">
+          <p className="font-handwritten text-3xl font-semibold text-balance sm:text-4xl">
+            {TRIVIA_SUCCESS_MESSAGE}
+          </p>
+          <Button type="button" onClick={() => router.push(FLOW_STAGE_PATHS.espacio)}>
+            Continuar a tu web
+          </Button>
+        </Card>
+      </main>
+    )
+  }
+
   if (!question) {
     return null
   }
@@ -29,7 +52,7 @@ export function TriviaScreen() {
     setSelected(null)
 
     if (result.kind === 'completed') {
-      completeStage('trivia')
+      setCompleted(true)
       return
     }
     setShowWrong(result.kind === 'restart')
