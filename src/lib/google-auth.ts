@@ -14,12 +14,12 @@ function messageForRegisterError(error: unknown): string {
   if (error instanceof APIError && error.status === 403) {
     return ACCESS_DENIED_MESSAGE
   }
-  return 'No se pudo registrar tu cuenta en el servidor. Intentá de nuevo.'
+  return 'No se pudo vincular tu cuenta en el servidor. Intentá de nuevo.'
 }
 
 /**
- * Popup de Google (Firebase) → alta idempotente en el worker (`POST /users`) → sesión NextAuth.
- * El worker aplica la allowlist: si el email no está permitido responde 403 y se cierra la sesión.
+ * Popup de Google (Firebase) → vincula el uid al usuario pre-cargado (`POST /users`) → sesión NextAuth.
+ * El worker exige fila en `users` por email: si no existe responde 403 y se cierra la sesión Firebase.
  */
 export async function establishSessionWithGoogle(): Promise<GoogleSessionResult> {
   const provider = new GoogleAuthProvider()
