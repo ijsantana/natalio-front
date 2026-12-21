@@ -6,3 +6,8 @@ export const VISITS_API_PATH = '/worker-api/v1/visits'
 export function recordSpaceVisit(): Promise<void> {
   return fetchWorkerApi<void>(VISITS_API_PATH, { method: 'POST' })
 }
+
+/** Avisa al worker que se abrió el chat (queda en `login_event` con type = message). Responde 204. */
+export function recordChatOpen(): Promise<void> {
+  return fetchWorkerApi<void>(`${VISITS_API_PATH}/chat`, { method: 'POST' })
+}

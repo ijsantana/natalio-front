@@ -9,6 +9,7 @@ import { useSheetLayout } from '@/hooks/chat/use-sheet-layout'
 import { useMessages } from '@/hooks/messages/use-messages'
 import { useSendMessage } from '@/hooks/messages/use-send-message'
 import { useCurrentUser } from '@/hooks/users/use-current-user'
+import { useRecordChatOpen } from '@/hooks/visits/use-record-chat-open'
 import { extractErrorMessage } from '@/lib/api/fetchApi'
 import { formatMessageTime } from '@/lib/chat/chat-utils'
 import { cn } from '@/lib/utils'
@@ -54,6 +55,7 @@ export function ChatPanel({
 }) {
   const { user } = useCurrentUser()
   const { data: messages, isLoading, error } = useMessages(open)
+  useRecordChatOpen(open)
   const send = useSendMessage()
   const layout = useSheetLayout(open)
 
