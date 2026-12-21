@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import { Caveat, Geist, Geist_Mono, Pacifico } from 'next/font/google'
 import './globals.css'
 import { APP_TITLE } from '@/constants/messages'
+import { SessionIdleGuard } from '@/components/auth/session-idle-guard'
 import { SiteHeader } from '@/components/layout/site-header'
 import { QueryProvider } from '@/providers/query-client'
 import { AuthSessionProvider } from '@/providers/session-provider'
@@ -57,6 +58,7 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} ${titleFont.variable} ${messageFont.variable} flex min-h-dvh flex-col antialiased`}
       >
         <AuthSessionProvider>
+          <SessionIdleGuard />
           <QueryProvider>
             <SiteHeader />
             {children}

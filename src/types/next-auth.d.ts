@@ -23,5 +23,6 @@ declare module '@auth/core/jwt' {
     refreshToken?: string
     roleId?: number
     roleName?: string | null
+    lastActivity?: number
   }
 }

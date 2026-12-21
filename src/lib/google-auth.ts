@@ -3,6 +3,7 @@ import { signIn, signOut } from 'next-auth/react'
 import { firebaseAuth } from '@/config/firebase'
 import { APIError } from '@/lib/api/fetchApi'
 import { clearReachedStage } from '@/lib/flow/flow-storage'
+import { clearLastActivity, writeLastActivity } from '@/lib/session-idle'
 import { registerCurrentUser } from '@/lib/users-api'
 
 export type GoogleSessionResult = { ok: true } | { ok: false; message: string }
@@ -47,12 +48,14 @@ export async function establishSessionWithGoogle(): Promise<GoogleSessionResult>
     return { ok: false, message: `No se pudo iniciar sesión con Google (${result.error}).` }
   }
 
+  writeLastActivity()
   return { ok: true }
 }
 
 /** Cierra la sesión de Firebase y la de NextAuth. */
 export async function endSession(): Promise<void> {
   clearReachedStage()
+  clearLastActivity()
   await firebaseSignOut(firebaseAuth)
   await signOut({ redirectTo: '/login' })
 }

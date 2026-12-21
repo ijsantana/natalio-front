@@ -5,6 +5,7 @@ import {
   exchangeFirebaseRefreshToken,
   isFirebaseIdTokenExpired,
 } from '@/lib/firebase-id-token-helpers'
+import { isSessionIdle, SESSION_IDLE_TIMEOUT_SECONDS } from '@/lib/session-idle'
 import type { CurrentUser } from '@/types/user.types'
 
 interface FirebaseLookupUser {
@@ -95,6 +96,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   trustHost: true,
   secret: process.env.AUTH_SECRET,
   pages: { signIn: '/login' },
+  session: {
+    strategy: 'jwt',
+    // La cookie vence 2 horas después de la última renovación.
+    maxAge: SESSION_IDLE_TIMEOUT_SECONDS,
+  },
   providers: [
     Credentials({
       credentials: {
@@ -125,6 +131,17 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
   ],
   callbacks: {
     jwt: async ({ token, user }) => {
+      const now = Date.now()
+      if (
+        !user &&
+        typeof token.lastActivity === 'number' &&
+        isSessionIdle(token.lastActivity, now)
+      ) {
+        // 2 horas sin uso: invalida la sesión y NextAuth borra la cookie.
+        return null
+      }
+      token.lastActivity = now
+
       if (user) {
         token.id = user.id
         token.accessToken = user.accessToken
