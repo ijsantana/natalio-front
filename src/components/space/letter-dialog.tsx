@@ -11,6 +11,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog'
 import { FINAL_MESSAGE, LETTER_DIALOG_TITLE } from '@/constants/messages'
+import { useRecordLetterOpen } from '@/hooks/visits/use-record-letter-open'
 
 /** Modal con la carta larga (`FINAL_MESSAGE`). */
 export function LetterDialog({
@@ -20,6 +21,8 @@ export function LetterDialog({
   open: boolean
   onOpenChange: Dispatch<boolean>
 }) {
+  useRecordLetterOpen(open)
+
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent

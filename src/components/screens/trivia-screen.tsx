@@ -11,10 +11,12 @@ import {
   type TriviaOptionId,
 } from '@/constants/trivia'
 import { FLOW_STAGE_PATHS } from '@/lib/flow/flow-stages'
+import { useRecordTriviaVisit } from '@/hooks/visits/use-record-trivia-visit'
 import { evaluateAnswer } from '@/lib/trivia/trivia-progress'
 import { cn } from '@/lib/utils'
 
 export function TriviaScreen() {
+  useRecordTriviaVisit()
   const router = useRouter()
   const [index, setIndex] = useState(0)
   const [selected, setSelected] = useState<TriviaOptionId | null>(null)

@@ -11,3 +11,13 @@ export function recordSpaceVisit(): Promise<void> {
 export function recordChatOpen(): Promise<void> {
   return fetchWorkerApi<void>(`${VISITS_API_PATH}/chat`, { method: 'POST' })
 }
+
+/** Avisa al worker que se abrió la respuesta a la carta (queda en `login_event` con type = letter). */
+export function recordLetterOpen(): Promise<void> {
+  return fetchWorkerApi<void>(`${VISITS_API_PATH}/letter`, { method: 'POST' })
+}
+
+/** Avisa al worker que se entró a la trivia (queda en `login_event` con type = trivia). */
+export function recordTriviaVisit(): Promise<void> {
+  return fetchWorkerApi<void>(`${VISITS_API_PATH}/trivia`, { method: 'POST' })
+}
