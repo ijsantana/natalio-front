@@ -1,7 +1,13 @@
-import type { SurveyQuestionKey } from '@/constants/survey'
+import type { SurveyQuestionKey, SurveyYesNo } from '@/constants/survey'
 
-/** Body de `POST /surveys` (todas las calificaciones 1..5). */
-export type SubmitSurveyBody = Record<SurveyQuestionKey, number>
+/** Body de `POST /surveys` (las calificaciones 1..5 y la respuesta final Si/No). */
+export type SubmitSurveyBody = Record<SurveyQuestionKey, number> & {
+  inLove: SurveyYesNo
+}
 
 /** Respuesta del worker: el body más el `id` de la fila creada. */
-export type Survey = SubmitSurveyBody & { id: number }
+export type Survey = Omit<SubmitSurveyBody, 'inLove'> & {
+  id: number
+  /** Null en encuestas guardadas antes de agregar la pregunta. */
+  inLove: SurveyYesNo | null
+}

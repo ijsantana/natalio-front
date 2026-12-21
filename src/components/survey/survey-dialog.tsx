@@ -11,12 +11,23 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog'
-import { SURVEY_QUESTIONS } from '@/constants/survey'
+import {
+  SURVEY_QUESTION_COUNT,
+  SURVEY_QUESTIONS,
+  SURVEY_YES_NO_OPTIONS,
+  SURVEY_YES_NO_QUESTION,
+} from '@/constants/survey'
 import { useSubmitSurvey } from '@/hooks/survey/use-submit-survey'
 import { extractErrorMessage } from '@/lib/api/fetchApi'
-import { isSurveyComplete, toSubmitSurveyBody, type SurveyAnswers } from '@/lib/survey/survey-form'
+import {
+  answeredCount,
+  isSurveyComplete,
+  toSubmitSurveyBody,
+  type SurveyAnswers,
+} from '@/lib/survey/survey-form'
+import { cn } from '@/lib/utils'
 
-/** Modal "Encuesta de satisfacción": 9 preguntas de 1 a 5 estrellas, todas obligatorias. */
+/** Modal "Encuesta de satisfacción": 9 preguntas de 1 a 5 estrellas y una final de Si o No, todas obligatorias. */
 export function SurveyDialog({
   open,
   onOpenChange,
@@ -37,7 +48,7 @@ export function SurveyDialog({
   }, [open])
 
   const body = toSubmitSurveyBody(answers)
-  const answered = Object.keys(answers).length
+  const answered = answeredCount(answers)
 
   const onSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
@@ -84,6 +95,39 @@ export function SurveyDialog({
                   />
                 </li>
               ))}
+              <li className="flex flex-col gap-1.5">
+                <span className="text-sm font-medium">
+                  {SURVEY_QUESTIONS.length + 1}. {SURVEY_YES_NO_QUESTION.label}
+                </span>
+                <div
+                  role="radiogroup"
+                  aria-label={SURVEY_YES_NO_QUESTION.label}
+                  data-slot="survey-yes-no"
+                  className="flex gap-2"
+                >
+                  {SURVEY_YES_NO_OPTIONS.map((option) => {
+                    const selected = answers.inLove === option
+                    return (
+                      <button
+                        key={option}
+                        type="button"
+                        role="radio"
+                        aria-checked={selected}
+                        disabled={submit.isPending}
+                        onClick={() => setAnswers((prev) => ({ ...prev, inLove: option }))}
+                        className={cn(
+                          'focus-visible:ring-ring/50 min-w-16 rounded-md border px-4 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 disabled:opacity-50',
+                          selected
+                            ? 'border-primary bg-primary text-primary-foreground'
+                            : 'border-input hover:bg-accent',
+                        )}
+                      >
+                        {option}
+                      </button>
+                    )
+                  })}
+                </div>
+              </li>
             </ol>
 
             {submit.error && (
@@ -94,7 +138,7 @@ export function SurveyDialog({
 
             <DialogFooter className="items-center sm:justify-between">
               <span className="text-muted-foreground text-sm">
-                {answered}/{SURVEY_QUESTIONS.length} respondidas
+                {answered}/{SURVEY_QUESTION_COUNT} respondidas
               </span>
               <div className="flex flex-col-reverse gap-2 sm:flex-row">
                 <Button

@@ -14,3 +14,15 @@ export const SURVEY_QUESTIONS = [
 ] as const
 
 export type SurveyQuestionKey = (typeof SURVEY_QUESTIONS)[number]['key']
+
+/** Última pregunta de la encuesta: respuesta Si o No. Se guarda así en la base. */
+export const SURVEY_YES_NO_QUESTION = {
+  key: 'inLove',
+  label: 'Estás enamorada de mi?',
+} as const
+
+export const SURVEY_YES_NO_OPTIONS = ['Si', 'No'] as const
+export type SurveyYesNo = (typeof SURVEY_YES_NO_OPTIONS)[number]
+
+/** Cantidad total de preguntas, incluidas las de estrellas y la de Si/No. */
+export const SURVEY_QUESTION_COUNT = SURVEY_QUESTIONS.length + 1
