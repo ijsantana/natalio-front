@@ -30,6 +30,18 @@ export function mergeMessages(
   return [...[...byId.values()].sort((a, b) => a.id - b.id), ...pending]
 }
 
+/**
+ * Reemplaza los mensajes confirmados por la lista visible que devolvió el worker,
+ * así desaparecen los que se ocultaron en la base. Conserva los pendientes al final.
+ */
+export function replaceVisibleMessages(
+  previous: readonly ChatMessage[] | undefined,
+  visible: readonly ChatMessage[],
+): ChatMessage[] {
+  const pending = (previous ?? []).filter((m) => m.pending)
+  return [...[...visible].sort((a, b) => a.id - b.id), ...pending]
+}
+
 /** `HH:mm` si es de hoy y `dd/MM HH:mm` si no; siempre en hora de Buenos Aires. */
 export function formatMessageTime(iso: string, now: Date = new Date()): string {
   const date = new Date(iso)

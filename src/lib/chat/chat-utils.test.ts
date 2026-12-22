@@ -6,6 +6,7 @@ import {
   formatPublicationDateTime,
   lastRealId,
   mergeMessages,
+  replaceVisibleMessages,
 } from './chat-utils'
 
 const msg = (id: number, extra: Partial<ChatMessage> = {}): ChatMessage => ({
@@ -22,6 +23,18 @@ describe('lastRealId', () => {
     expect(lastRealId([msg(3), msg(7), msg(-1, { pending: true })])).toBe(7)
     expect(lastRealId([msg(-1, { pending: true })])).toBeUndefined()
     expect(lastRealId(undefined)).toBeUndefined()
+  })
+})
+
+describe('replaceVisibleMessages', () => {
+  it('quita los mensajes que ya no están en la lista visible', () => {
+    const next = replaceVisibleMessages([msg(1), msg(2), msg(3)], [msg(1), msg(3)])
+    expect(next.map((m) => m.id)).toEqual([1, 3])
+  })
+
+  it('conserva los pendientes al final', () => {
+    const next = replaceVisibleMessages([msg(1), msg(-2, { pending: true })], [msg(1)])
+    expect(next.map((m) => m.id)).toEqual([1, -2])
   })
 })
 

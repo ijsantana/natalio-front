@@ -5,13 +5,13 @@ import { useSession } from 'next-auth/react'
 import { CHAT_POLL_INTERVAL_MS } from '@/constants/chat'
 import { COMMON_QUERY_OPTIONS } from '@/constants/common'
 import { messagesKeys } from '@/hooks/messages/messages.keys'
-import { lastRealId, mergeMessages } from '@/lib/chat/chat-utils'
+import { replaceVisibleMessages } from '@/lib/chat/chat-utils'
 import { listMessages } from '@/lib/messages-api'
 import type { ChatMessage } from '@/types/message.types'
 
 /**
- * Mensajes del chat. La primera carga trae los últimos; cada poll pide solo `?after=<último id>`
- * y lo fusiona en la caché. Solo hace polling mientras `enabled` (panel abierto).
+ * Mensajes visibles del chat. Cada carga pide los últimos mensajes visibles y reemplaza la lista,
+ * así los mensajes ocultados en la base dejan de verse. Solo hace polling mientras `enabled` (panel abierto).
  */
 export function useMessages(enabled: boolean) {
   const { status } = useSession()
@@ -21,9 +21,8 @@ export function useMessages(enabled: boolean) {
     queryKey: messagesKeys.chat(),
     queryFn: async () => {
       const previous = queryClient.getQueryData<ChatMessage[]>(messagesKeys.chat())
-      const after = lastRealId(previous)
-      const fresh = await listMessages(after)
-      return mergeMessages(previous, fresh)
+      const visible = await listMessages()
+      return replaceVisibleMessages(previous, visible)
     },
     enabled: enabled && status === 'authenticated',
     ...COMMON_QUERY_OPTIONS,
