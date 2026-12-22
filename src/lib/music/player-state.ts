@@ -1,5 +1,5 @@
 export interface PlayerState {
-  /** Índice de la pista actual. */
+  /** Índice de la pista actual dentro de la lista original. */
   index: number
   /** Si el usuario quiere que suene (se reanuda con el primer gesto si el navegador lo bloquea). */
   playing: boolean
@@ -19,6 +19,28 @@ export function nextIndex(index: number, count: number): number {
 /** Pista anterior; antes de la primera va a la última. */
 export function previousIndex(index: number, count: number): number {
   return count <= 0 ? 0 : (index - 1 + count) % count
+}
+
+/**
+ * Orden aleatorio de los índices de la lista (Fisher–Yates). La lista original no se modifica.
+ * Si `avoidFirst` coincide con el primer índice, se intercambia con otro para no repetir
+ * la pista que acaba de sonar al empezar una vuelta nueva.
+ */
+export function shuffleIndices(
+  count: number,
+  random: () => number = Math.random,
+  avoidFirst?: number,
+): number[] {
+  const order = Array.from({ length: Math.max(0, count) }, (_, i) => i)
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    ;[order[i], order[j]] = [order[j], order[i]]
+  }
+  if (avoidFirst !== undefined && order.length > 1 && order[0] === avoidFirst) {
+    const swap = 1 + Math.floor(random() * (order.length - 1))
+    ;[order[0], order[swap]] = [order[swap], order[0]]
+  }
+  return order
 }
 
 export function clampVolume(volume: number): number {

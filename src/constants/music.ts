@@ -5,8 +5,8 @@ export interface MusicTrack {
 }
 
 /**
- * Pistas del reproductor global. Viven en `public/`. Con una sola pista se repite en bucle; con
- * varias suenan en orden, una tras otra, y después de la última vuelve la primera.
+ * Pistas del reproductor global. Viven en `public/`. La lista conserva este orden (del 1 al 7);
+ * la reproducción las recorre en orden aleatorio y, al ingresar, arranca por una al azar.
  * No dejar entradas con URL vacía: esa pista queda muda y corta la secuencia.
  */
 export const MUSIC_TRACKS: readonly MusicTrack[] = [

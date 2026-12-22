@@ -6,6 +6,7 @@ import {
   parsePlayerState,
   previousIndex,
   serializePlayerState,
+  shuffleIndices,
 } from './player-state'
 
 describe('cambio de pista', () => {
@@ -23,6 +24,23 @@ describe('cambio de pista', () => {
   it('sin pistas devuelve 0', () => {
     expect(nextIndex(0, 0)).toBe(0)
     expect(previousIndex(0, 0)).toBe(0)
+  })
+})
+
+describe('orden aleatorio', () => {
+  it('contiene cada índice de la lista una sola vez', () => {
+    const order = shuffleIndices(7, () => 0.3)
+    expect([...order].sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4, 5, 6])
+  })
+
+  it('no empieza una vuelta nueva con la pista que acaba de sonar', () => {
+    const order = shuffleIndices(7, () => 0, 0)
+    expect(order[0]).not.toBe(0)
+    expect([...order].sort((a, b) => a - b)).toEqual([0, 1, 2, 3, 4, 5, 6])
+  })
+
+  it('sin pistas devuelve una lista vacía', () => {
+    expect(shuffleIndices(0)).toEqual([])
   })
 })
 
