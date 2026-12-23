@@ -7,12 +7,17 @@ import { CalendarSection } from '@/components/calendar/calendar-section'
 import { ChatPanel } from '@/components/chat/chat-panel'
 import { GalleryCarousel } from '@/components/gallery/gallery-carousel'
 import { PublicationsSection } from '@/components/publications/publications-section'
+import { CandleGameDialog } from '@/components/space/candle-game-dialog'
 import { HandwrittenMessage } from '@/components/space/handwritten-message'
 import { LetterDialog } from '@/components/space/letter-dialog'
 import { SurveyDialog } from '@/components/survey/survey-dialog'
 import { Button } from '@/components/ui/button'
 import {
+  GAME_INTRO_MESSAGE,
   CALENDAR_INTRO_MESSAGE,
+  CANDLE_GAME_BUTTON_LABEL,
+  CANDLE_GAME_MAX_SCORE_LABEL,
+  GAMES_TITLE,
   INITIAL_MESSAGE,
   LETTER_BUTTON_LABEL,
   PUBLICATION_INTRO_MESSAGE,
@@ -20,6 +25,7 @@ import {
   SURVEY_OUTRO_MESSAGE,
   TRIVIA_BUTTON_LABEL,
 } from '@/constants/messages'
+import { useMaxCandleScore } from '@/hooks/candle-scores/use-max-candle-score'
 import { TRIVIA_PATH } from '@/lib/flow/flow-stages'
 import { useRecordSpaceVisit } from '@/hooks/visits/use-record-space-visit'
 
@@ -31,6 +37,9 @@ export function SpaceScreen() {
   const [chatOpen, setChatOpen] = useState(false)
   const [surveyOpen, setSurveyOpen] = useState(false)
   const [letterOpen, setLetterOpen] = useState(false)
+  const [candleGameOpen, setCandleGameOpen] = useState(false)
+  const maxScoreQuery = useMaxCandleScore()
+  const maxScore = maxScoreQuery.data?.maxScore ?? 0
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-4 sm:p-6">
@@ -48,6 +57,28 @@ export function SpaceScreen() {
             <Link href={TRIVIA_PATH}>{TRIVIA_BUTTON_LABEL}</Link>
           </Button>
         </div>
+      </section>
+
+      {/* Separador entre las publicaciones y el texto del calendario. */}
+      <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
+
+      <section
+        data-slot="games"
+        aria-label={GAMES_TITLE}
+        className="flex flex-col items-center gap-4"
+      >
+        <h2 className="font-handwritten text-center text-3xl text-balance sm:text-4xl">
+          {GAMES_TITLE}
+        </h2>
+        <p className="font-handwritten text-center text-2xl text-balance">{GAME_INTRO_MESSAGE}</p>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <Button type="button" variant="secondary" onClick={() => setCandleGameOpen(true)}>
+            {CANDLE_GAME_BUTTON_LABEL}
+          </Button>
+        </div>
+        <p data-slot="candle-game-max-score" className="text-muted-foreground text-center text-sm">
+          {CANDLE_GAME_MAX_SCORE_LABEL}: {maxScore}
+        </p>
       </section>
 
       {/* Separador entre las publicaciones y el texto del calendario. */}
@@ -105,6 +136,7 @@ export function SpaceScreen() {
       <ChatPanel open={chatOpen} onOpenChange={setChatOpen} />
       <SurveyDialog open={surveyOpen} onOpenChange={setSurveyOpen} />
       <LetterDialog open={letterOpen} onOpenChange={setLetterOpen} />
+      <CandleGameDialog open={candleGameOpen} onOpenChange={setCandleGameOpen} />
     </main>
   )
 }

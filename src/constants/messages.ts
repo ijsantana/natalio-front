@@ -62,6 +62,30 @@ Podes leer todas las veces que quieras la respuesta a tu carta y resolver la tri
 /** Texto del botón que abre el modal con la carta. */
 export const LETTER_BUTTON_LABEL = 'Respuesta a tu Carta'
 
+/** Título de la sección de juegos en /espacio. */
+export const GAMES_TITLE = 'Juegos:'
+
+export const GAME_INTRO_MESSAGE =
+  'En este juego vas a tener 30 segundos para apagar todas las velas que puedas usando el muy útil apagador de velas.'
+
+/** Texto del botón en /espacio que abre el juego de velas. */
+export const CANDLE_GAME_BUTTON_LABEL = 'Apagate unas velas'
+
+/** Título del modal del juego de velas. */
+export const CANDLE_GAME_DIALOG_TITLE = 'Apagate unas velas'
+
+/** Etiqueta del tiempo restante de la partida. */
+export const CANDLE_GAME_TIME_LABEL = 'Tiempo'
+
+/** Etiqueta del puntaje de la partida. */
+export const CANDLE_GAME_SCORE_LABEL = 'Puntaje'
+
+/** Texto del botón para volver a jugar al terminar. */
+export const CANDLE_GAME_PLAY_AGAIN_LABEL = 'Jugar de nuevo'
+
+/** Prefijo del puntaje máximo en /espacio. */
+export const CANDLE_GAME_MAX_SCORE_LABEL = 'Puntaje máximo'
+
 /** Título del modal de la carta. */
 export const LETTER_DIALOG_TITLE = 'Respuesta a tu Carta'
 
