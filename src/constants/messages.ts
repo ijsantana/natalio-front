@@ -125,7 +125,7 @@ export const CALENDAR_INTRO_MESSAGE =
 
 /** Texto justo antes del botón de la encuesta de satisfacción. */
 export const SURVEY_INTRO_MESSAGE =
-  'Al finalizar puedes completar la encuesta de satisfacción. Si necesitas contactar a atención al cliente o simplemente dejar un mensaje, puedes abrir el chat.'
+  'Al finalizar puedes completar la encuesta de satisfacción. Si necesitas contactar a atención al cliente o simplemente dejar un mensaje, puedes abrir el chat. Ahora si alguno está online se verá un circulo verde en el chat!!'
 
 /** Texto justo debajo del botón de la encuesta de satisfacción (`\n` = salto de línea). */
 export const SURVEY_OUTRO_MESSAGE =
