@@ -53,6 +53,15 @@ async function proxy(request: NextRequest, context: RouteContext): Promise<Respo
 
   const headers = new Headers(request.headers)
   headers.delete('host')
+  // El worker no ve la IP del navegador: el fetch sale del front. Reenviamos la IP original.
+  const clientIp =
+    request.headers.get('cf-connecting-ip') ??
+    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
+    request.headers.get('x-real-ip')
+  if (clientIp) {
+    headers.set('cf-connecting-ip', clientIp)
+    headers.set('x-forwarded-for', clientIp)
+  }
   // El navegador manda Accept-Encoding: gzip/br. Si el Worker devuelve comprimido, en el Route
   // Handler el `fetch` de Node puede descomprimir el cuerpo pero dejar Content-Encoding en
   // cabeceras → el cliente recibe JSON “plano” con Content-Encoding: gzip → ERR_CONTENT_DECODING_FAILED.

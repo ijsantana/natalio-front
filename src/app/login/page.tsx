@@ -2,9 +2,11 @@
 
 import { useState } from 'react'
 import { GoogleSignInButton } from '@/components/auth/google-sign-in-button'
+import { useRecordLoginPageVisit } from '@/hooks/visits/use-record-login-page-visit'
 import { clearReachedStage } from '@/lib/flow/flow-storage'
 
 export default function LoginPage() {
+  useRecordLoginPageVisit()
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   return (
