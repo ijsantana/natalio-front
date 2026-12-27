@@ -5,6 +5,7 @@ import { useEffect, useRef, useState, type Dispatch } from 'react'
 import { Button } from '@/components/ui/button'
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog'
 import { CHAT_MESSAGE_MAX_LENGTH } from '@/constants/chat'
+import { useChatPresenceHeartbeat } from '@/hooks/chat/use-chat-presence-heartbeat'
 import { useSheetLayout } from '@/hooks/chat/use-sheet-layout'
 import { useMessages } from '@/hooks/messages/use-messages'
 import { useSendMessage } from '@/hooks/messages/use-send-message'
@@ -56,6 +57,7 @@ export function ChatPanel({
   const { user } = useCurrentUser()
   const { data: messages, isLoading, error } = useMessages(open)
   useRecordChatOpen(open)
+  useChatPresenceHeartbeat(open)
   const send = useSendMessage()
   const layout = useSheetLayout(open)
 

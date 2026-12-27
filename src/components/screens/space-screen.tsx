@@ -26,6 +26,7 @@ import {
   TRIVIA_BUTTON_LABEL,
 } from '@/constants/messages'
 import { useMaxCandleScore } from '@/hooks/candle-scores/use-max-candle-score'
+import { useOtherInChat } from '@/hooks/chat/use-other-in-chat'
 import { TRIVIA_PATH } from '@/lib/flow/flow-stages'
 import { useRecordSpaceVisit } from '@/hooks/visits/use-record-space-visit'
 
@@ -40,6 +41,7 @@ export function SpaceScreen() {
   const [candleGameOpen, setCandleGameOpen] = useState(false)
   const maxScoreQuery = useMaxCandleScore()
   const maxScore = maxScoreQuery.data?.maxScore ?? 0
+  const otherInChat = useOtherInChat().data?.otherInChat === true
 
   return (
     <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-4 sm:p-6">
@@ -126,11 +128,18 @@ export function SpaceScreen() {
         data-slot="chat-icon"
         type="button"
         size="icon"
-        aria-label="Chat"
+        aria-label={otherInChat ? 'Chat. La otra persona está en el chat' : 'Chat'}
         onClick={() => setChatOpen(true)}
-        className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 size-12 rounded-full shadow-lg"
+        className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 size-12 overflow-visible rounded-full shadow-lg"
       >
         <MessageCircle className="size-6" />
+        {otherInChat && (
+          <span
+            data-slot="chat-presence"
+            aria-hidden="true"
+            className="ring-background absolute top-0 right-0 size-3.5 rounded-full bg-green-600 ring-2"
+          />
+        )}
       </Button>
 
       <ChatPanel open={chatOpen} onOpenChange={setChatOpen} />
