@@ -55,7 +55,7 @@ export const INITIAL_MESSAGE = `Bienvenida Nati!!!
 
 Este es tu propio Sitio. Reordené toda la web para que sea más fácil de usar e interactiva.
 
-En esta web vas a encontrar mi respuesta a tu carta, fotos y videos, publicaciones, la trivia, y hasta un chat para compartir mensajes.
+En esta web vas a encontrar mi respuesta a tu carta, fotos y videos, publicaciones, juegos, ver destinos que compartimos, resolver la trivia, y hasta un chat para compartir mensajes.
 
 Podes leer todas las veces que quieras la respuesta a tu carta y resolver la trivia.`
 
