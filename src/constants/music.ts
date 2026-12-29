@@ -18,4 +18,5 @@ export const MUSIC_TRACKS: readonly MusicTrack[] = [
   { title: 'Difícil - Ciro', url: '/dificil-acustico.mp3' },
   { title: 'Roto - Cruzando el Charco', url: '/roto.mp3' },
   { title: 'Si no es muy tarde - Luciano pereyra', url: '/si-no-es-muy-tarde.mp3' },
+  { title: 'Vas a quedarte - The la Planta', url: '/vas-a-quedarte.mp3' },
 ]
