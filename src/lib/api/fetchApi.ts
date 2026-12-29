@@ -45,7 +45,8 @@ export function extractErrorMessage(error: unknown): string {
 export async function fetchApi<T>(input: string, init: RequestInit = {}): Promise<T> {
   const { headers: initHeaders, body, method = 'GET', ...rest } = init
   const headers = new Headers(initHeaders)
-  if (body != null && !headers.has('Content-Type')) {
+  // Con FormData el navegador arma el Content-Type multipart con su boundary.
+  if (body != null && !(body instanceof FormData) && !headers.has('Content-Type')) {
     headers.set('Content-Type', 'application/json')
   }
 
