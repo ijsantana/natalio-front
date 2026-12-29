@@ -10,8 +10,10 @@ import { PublicationsSection } from '@/components/publications/publications-sect
 import { CandleGameDialog } from '@/components/space/candle-game-dialog'
 import { HandwrittenMessage } from '@/components/space/handwritten-message'
 import { LetterDialog } from '@/components/space/letter-dialog'
+import { QuizSection } from '@/components/space/quiz-section'
 import { SurveyDialog } from '@/components/survey/survey-dialog'
 import { Button } from '@/components/ui/button'
+import { MEN_TEST } from '@/constants/men-test'
 import {
   GAME_INTRO_MESSAGE,
   CALENDAR_INTRO_MESSAGE,
@@ -25,6 +27,8 @@ import {
   SURVEY_OUTRO_MESSAGE,
   TRIVIA_BUTTON_LABEL,
 } from '@/constants/messages'
+import { NACHO_TEST } from '@/constants/nacho-test'
+import { NATALI_TEST } from '@/constants/natali-test'
 import { useMaxCandleScore } from '@/hooks/candle-scores/use-max-candle-score'
 import { useOtherInChat } from '@/hooks/chat/use-other-in-chat'
 import { TRIVIA_PATH } from '@/lib/flow/flow-stages'
@@ -82,6 +86,17 @@ export function SpaceScreen() {
           {CANDLE_GAME_MAX_SCORE_LABEL}: {maxScore}
         </p>
       </section>
+
+      <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
+
+      <QuizSection quiz={MEN_TEST} />
+
+      <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
+
+      <div data-slot="quiz-pair" className="grid grid-cols-2 items-start gap-4 sm:gap-8">
+        <QuizSection quiz={NATALI_TEST} />
+        <QuizSection quiz={NACHO_TEST} />
+      </div>
 
       {/* Separador entre las publicaciones y el texto del calendario. */}
       <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
