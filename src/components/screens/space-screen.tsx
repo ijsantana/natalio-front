@@ -11,6 +11,7 @@ import { CandleGameDialog } from '@/components/space/candle-game-dialog'
 import { HandwrittenMessage } from '@/components/space/handwritten-message'
 import { LetterDialog } from '@/components/space/letter-dialog'
 import { SurveyDialog } from '@/components/survey/survey-dialog'
+import { TripsSection } from '@/components/trips/trips-section'
 import { Button } from '@/components/ui/button'
 import {
   GAME_INTRO_MESSAGE,
@@ -109,6 +110,10 @@ export function SpaceScreen() {
       </section>
 
       <CalendarSection />
+
+      <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
+
+      <TripsSection />
 
       {/* Separador entre las fotos y el texto del calendario. */}
       <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
