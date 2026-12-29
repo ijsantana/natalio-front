@@ -1,7 +1,7 @@
 export const TRIPS_TITLE = 'Lugares y destinos'
 
 export const TRIPS_DESCRIPTION =
-  'Estuve trabajando en esto la semana pasada, y dije ya fue no voy a dejar de subirlo, y te queda de recuerdo para la web jaja... Acá todos los lugares que conocimos juntos, y ojalá sigamos completando el mapa...'
+  'Estuve trabajando en esta nueva sección la semana pasada y te quería sorprender con esto, hay un par de cosas más pero quedaron a la mitad... y hoy me dije ya fue no voy a dejar de subirlo y ya te queda de recuerdo para la web jaja... Acá podes cargar todos los lugares que conocimos, y espero que sigamos completando el mapa...'
 
 export const TRIPS_EMPTY_MESSAGE = 'Todavía no hay viajes cargados.'
 
