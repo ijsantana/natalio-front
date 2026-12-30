@@ -21,8 +21,7 @@ export function PublicationsSection() {
       aria-label="Publicaciones"
       className="flex flex-col gap-4"
     >
-      <div className="flex items-center justify-between gap-2">
-        <h2 className="text-lg font-semibold">Publicaciones:</h2>
+      <div className="flex items-center justify-center gap-2">
         <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
           <Plus />
           Nueva publicación

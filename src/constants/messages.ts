@@ -115,9 +115,18 @@ Espero haberte sorprendido, y espero que te haga perder el miedo y el enojo que 
 
 No te des una idea lo que te quiero! Y gracias por alegrarme el día preguntándome como me fue en el doc…`
 
+/** Título de la sección de fotos y videos en /espacio. */
+export const GALLERY_TITLE = 'Fotos y videos'
+
+/** Título de la sección de publicaciones en /espacio. */
+export const PUBLICATIONS_TITLE = 'Publicaciones'
+
 /** Texto justo antes de la sección de publicaciones. */
 export const PUBLICATION_INTRO_MESSAGE =
   'Acá podés subir publicaciones dejando una imagen junto con un mensaje, anécdota, problema que quieras descargar, o cualquier cosa que vos quieras compartirme. Este espacio lo armé porque no nos tenemos en instagram jajaja...'
+
+/** Título de la sección de planes y citas en /espacio. */
+export const CALENDAR_TITLE = 'Planes y citas'
 
 /** Texto entre la galería de fotos y el calendario de planes. */
 export const CALENDAR_INTRO_MESSAGE =
