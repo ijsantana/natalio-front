@@ -9,8 +9,8 @@ export const SPACE_SECTION_IDS = {
   games: 'juegos',
   gallery: 'recuerdos',
   publications: 'publicaciones',
-  calendar: 'agenda',
   trips: 'destinos',
+  calendar: 'agenda',
   survey: 'encuesta',
 } as const
 
@@ -20,7 +20,7 @@ export const SPACE_INDEX_ITEMS: readonly { id: string; label: string }[] = [
   { id: SPACE_SECTION_IDS.games, label: 'Juegos' },
   { id: SPACE_SECTION_IDS.gallery, label: GALLERY_TITLE },
   { id: SPACE_SECTION_IDS.publications, label: 'Publicaciones' },
-  { id: SPACE_SECTION_IDS.calendar, label: CALENDAR_TITLE },
   { id: SPACE_SECTION_IDS.trips, label: TRIPS_TITLE },
+  { id: SPACE_SECTION_IDS.calendar, label: CALENDAR_TITLE },
   { id: SPACE_SECTION_IDS.survey, label: 'Encuesta' },
 ]

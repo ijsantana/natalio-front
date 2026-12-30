@@ -125,6 +125,13 @@ export function SpaceScreen() {
       {/* Separador entre las publicaciones y el texto del calendario. */}
       <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
 
+      <div id={SPACE_SECTION_IDS.trips}>
+        <TripsSection />
+      </div>
+
+      {/* Separador entre las fotos y el texto del calendario. */}
+      <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
+
       <section
         id={SPACE_SECTION_IDS.calendar}
         data-slot="calendar-intro"
@@ -141,13 +148,6 @@ export function SpaceScreen() {
 
       <CalendarSection />
 
-      <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
-
-      <div id={SPACE_SECTION_IDS.trips}>
-        <TripsSection />
-      </div>
-
-      {/* Separador entre las fotos y el texto del calendario. */}
       <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
 
       <section
