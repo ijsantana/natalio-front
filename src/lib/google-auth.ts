@@ -9,7 +9,7 @@ import { registerCurrentUser } from '@/lib/users-api'
 export type GoogleSessionResult = { ok: true } | { ok: false; message: string }
 
 export const ACCESS_DENIED_MESSAGE =
-  '"{\"status\":503,\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"[ERROR 503] Service Unavailable: The service is temporarily unavailable. Please try again later.\"}"'
+  '{\"status\":503,\"code\":\"SERVICE_UNAVAILABLE\",\"message\":\"[ERROR 503] Service Unavailable: The service is temporarily unavailable. Please try again later.\"}'
 
 function messageForRegisterError(error: unknown): string {
   if (error instanceof APIError && error.status === 403) {
