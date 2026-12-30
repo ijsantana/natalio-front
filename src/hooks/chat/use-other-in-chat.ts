@@ -2,7 +2,7 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { useSession } from 'next-auth/react'
-import { CHAT_PRESENCE_INTERVAL_MS } from '@/constants/chat'
+import { CHAT_PRESENCE_POLL_INTERVAL_MS } from '@/constants/chat'
 import { COMMON_QUERY_OPTIONS } from '@/constants/common'
 import { chatPresenceKeys } from '@/hooks/chat/chat-presence.keys'
 import { getChatPresence } from '@/lib/chat-presence-api'
@@ -17,7 +17,7 @@ export function useOtherInChat() {
     enabled: status === 'authenticated',
     ...COMMON_QUERY_OPTIONS,
     staleTime: 0,
-    refetchInterval: CHAT_PRESENCE_INTERVAL_MS,
+    refetchInterval: CHAT_PRESENCE_POLL_INTERVAL_MS,
     refetchIntervalInBackground: false,
     refetchOnWindowFocus: true,
   })

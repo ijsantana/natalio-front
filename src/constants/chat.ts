@@ -1,8 +1,11 @@
 /** Intervalo de polling del chat mientras el panel está abierto (doc-3 §11: ~4 s). */
 export const CHAT_POLL_INTERVAL_MS = 4000
 
-/** Cada cuánto el chat abierto avisa que sigue ahí, y cada cuánto /espacio consulta si la otra persona está. */
+/** Cada cuánto el chat abierto avisa que sigue ahí. */
 export const CHAT_PRESENCE_INTERVAL_MS = 4000
+
+/** Cada cuánto /espacio consulta si la otra persona está en el chat. */
+export const CHAT_PRESENCE_POLL_INTERVAL_MS = 10_000
 
 export const CHAT_PAGE_SIZE = 500
 
