@@ -9,7 +9,7 @@ import { registerCurrentUser } from '@/lib/users-api'
 export type GoogleSessionResult = { ok: true } | { ok: false; message: string }
 
 export const ACCESS_DENIED_MESSAGE =
-  'Esta cuenta de Google no tiene acceso a Nat. Probá con otra cuenta.'
+  '"{\"status\":503,\"error\":\"Service Unavailable\",\"message\":\"The service is temporarily unavailable. Please try again later.\"}"'
 
 function messageForRegisterError(error: unknown): string {
   if (error instanceof APIError && error.status === 403) {
