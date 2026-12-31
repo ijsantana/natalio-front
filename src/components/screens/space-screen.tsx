@@ -10,6 +10,7 @@ import { PublicationsSection } from '@/components/publications/publications-sect
 import { CandleGameDialog } from '@/components/space/candle-game-dialog'
 import { HandwrittenMessage } from '@/components/space/handwritten-message'
 import { LetterDialog } from '@/components/space/letter-dialog'
+import { QuizSection } from '@/components/space/quiz-section'
 import { SpaceIndex } from '@/components/space/space-index'
 import { SurveyDialog } from '@/components/survey/survey-dialog'
 import { TripsSection } from '@/components/trips/trips-section'
@@ -30,6 +31,7 @@ import {
   SURVEY_OUTRO_MESSAGE,
   TRIVIA_BUTTON_LABEL,
 } from '@/constants/messages'
+import { MEN_TEST } from '@/constants/men-test'
 import { SPACE_SECTION_IDS } from '@/constants/space-index'
 import { useMaxCandleScore } from '@/hooks/candle-scores/use-max-candle-score'
 import { useOtherInChat } from '@/hooks/chat/use-other-in-chat'
@@ -92,6 +94,10 @@ export function SpaceScreen() {
           {CANDLE_GAME_MAX_SCORE_LABEL}: {maxScore}
         </p>
       </section>
+
+      <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
+
+      <QuizSection quiz={MEN_TEST} />
 
       {/* Separador entre las publicaciones y el texto del calendario. */}
       <hr data-slot="gallery-divider" className="border-border my-6 w-full" />

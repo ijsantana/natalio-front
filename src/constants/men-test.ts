@@ -122,7 +122,7 @@ export const MEN_TEST_QUESTIONS: QuizQuestion[] = [
     correctOptionIds: ['a', 'b', 'd'],
   },
   {
-    question: '¿Que haces si tenes que tirarte un pedo?',
+    question: '¿Que haces si tenes que tirarte un gas?',
     options: opts(
       'Haces que suene',
       'Te alejas para tirarlo',
@@ -158,7 +158,7 @@ export const MEN_TEST_QUESTIONS: QuizQuestion[] = [
     correctOptionIds: ['a', 'd', 'e'],
   },
   {
-    question: '¿Cómo se come el helado en una juntada',
+    question: '¿Cómo se come el helado en una juntada?',
     options: opts('Todos del mismo pote', 'Con la mano', 'Cada uno se sirve', 'Con cucuruchos'),
     correctOptionIds: ['a'],
   },
@@ -197,18 +197,46 @@ export const MEN_TEST_QUESTIONS: QuizQuestion[] = [
     correctOptionIds: ['c', 'e', 'f'],
   },
   {
-    question: 'Si caminas por esta vereda, que haces?',
-    image: '/vereda.PNG',
+    question: 'Si te mencionan un permatrago, un crotofroto o un padalustro, que haces?',
     options: opts(
       'No le doy importancia',
-      'No piso las baldosas blancas',
+      'Pregunto que es',
+      'Me río y pregunto que es',
+      'Le digo que es un pelotudo',
+    ),
+    correctOptionIds: ['c'],
+  },
+  {
+    question: 'Si caminas por esta vereda, que haces?',
+    image: '/vereda.jpg',
+    options: opts(
+      'No le doy importancia',
+      'No piso las baldosas negras',
       'Camino normalmente',
       'Me pongo a bailar',
     ),
     correctOptionIds: ['b'],
   },
   {
-    question: 'Si te tiras un pedo en la pileta, que haces?',
+    question: 'Que es esta imagen?',
+    image: '/magios.jpg',
+    options: opts('Un club de fútbol', 'Los magios', 'Un videojuego', 'Un superhéroe'),
+    correctOptionIds: ['b'],
+  },
+  {
+    question: 'Que ves en la imagen?',
+    image: '/spiderman.png',
+    options: opts('El hombre araña', 'Un par de tetas', 'Una máscara', 'No se que es'),
+    correctOptionIds: ['a'],
+  },
+  {
+    question: 'Quién es?',
+    image: '/peter.webp',
+    options: opts('Homero Simpson', 'Frank Drebin', 'Peter Griffin', 'Bender Rodriguez'),
+    correctOptionIds: ['c'],
+  },
+  {
+    question: 'Si te tiras un gas en la pileta, que haces?',
     options: opts(
       'Le presto atención a las burbujas',
       'Me alejo nadando',
@@ -216,6 +244,16 @@ export const MEN_TEST_QUESTIONS: QuizQuestion[] = [
       'Salgo de la pileta',
     ),
     correctOptionIds: ['a'],
+  },
+  {
+    question: 'Si te preguntan que es un lider, que contestas?',
+    options: opts(
+      'Mi jefe',
+      'Alguien que ejerce liderazgo',
+      'Nananananana lider',
+      'Persona influyente positivamente',
+    ),
+    correctOptionIds: ['c'],
   },
   {
     question: 'Si vas a un lago/río, que es lo primero que harías?',
@@ -244,7 +282,7 @@ export const MEN_TEST_QUESTIONS: QuizQuestion[] = [
     correctOptionIds: ['a', 'd'],
   },
   {
-    question: '¿Cuando usar una camiseta de fútbol?',
+    question: '¿Cuando te pones una camiseta de fútbol?',
     options: opts(
       'De vacaciones',
       'Para salir',
@@ -260,21 +298,27 @@ export const MEN_TEST_QUESTIONS: QuizQuestion[] = [
     correctOptionIds: ['b', 'c'],
   },
   {
+    question: '¿Qué significa sape!?',
+    options: opts('sapeeee!', 'Un no binario de un sapo', 'Que bien!', 'Si', 'No te entiendo'),
+    correctOptionIds: ['a'],
+  },
+  {
     question: '¿Cuales son videojuegos?',
     options: opts('Age of Empires', 'Lol', 'Docker', 'Avengers', 'Call of Duty', 'Avatar', 'MLS'),
     correctOptionIds: ['a', 'b', 'e'],
   },
   {
     question: '¿Cual no es una liga de Fútbol?',
-    options: opts('Premier', 'La Liga', 'Championship', 'NFL', '', 'Serie A', 'Brasileirao'),
+    options: opts('Premier', 'La Liga', 'Championship', 'NFL', 'Serie A', 'Brasileirao'),
     correctOptionIds: ['d'],
   },
 ]
 
 export const MEN_TEST: QuizDefinition = {
   id: 'men-test',
-  title: 'Test de pibardo',
-  description: 'Respondé 15 preguntas y descubrí qué porcentaje de pibardo tenés.',
+  title: 'Test del pibardo',
+  description:
+    'Respondé 15 preguntas y descubrí qué porcentaje de pibardo tenés. Puede existir una o mas respuestas',
   resultLabel: 'Tu nivel de pibardo es:',
   questions: MEN_TEST_QUESTIONS,
   questionCount: 15,
