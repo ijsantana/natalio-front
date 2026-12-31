@@ -22,7 +22,7 @@ export function PublicationsSection() {
       className="flex flex-col gap-4"
     >
       <div className="flex items-center justify-center gap-2">
-        <Button type="button" size="sm" disabled>
+        <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
           <Plus />
           Nueva publicación
         </Button>

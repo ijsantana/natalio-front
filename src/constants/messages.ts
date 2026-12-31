@@ -51,21 +51,7 @@ export const TRIVIA_BUTTON_LABEL = 'Trivia'
  * Mensaje de bienvenida visible en /espacio (misma tipografía/ancho que la carta).
  * Los párrafos se separan con una línea en blanco.
  */
-export const INITIAL_MESSAGE = `Bienvenida Nati!!! Este es tu propio Sitio
-
-...
-
-Me cuesta creer que está todo bien... Pero voy a respetar tu espacio para que superes la decepción... Gracias por entender que fue sólo un error involuntario y aceptar mis disculpas por eso... y acepto tus disculpas por la reacción que tuviste conmigo...
-
-Este tiempo también me viene bien a mi para pensar un poco, sanar las heridas de los impulsos desmedidos y seguir adelante... Pensandolo en frío necesito alejarme un poco y pensar... Me afecta absolutamente todo, estoy muy triste, no se si puedo recibir mas golpes... y necesito volver a ser yo, el pibe que nada le afecta y siempre tiene una sonrisa o algun chiste preparado, necesito volver a ser ese pibardo...
-
-Y Como dije antes, solo era cuestión de soltarse y nada de esto importaría o tendría sentido... Seríamos solo nosotros... La incertidumbre y la indecisión nos llevan a esto... Si nos soltáramos sería todo tan simple... Familia, amigos, charlas, mates, risas, escapadas, salidas, viajes, pinamar, nosotros, piscu y pepino jaja... Solo 300 metros nos separan de ser felices...
-
-Voy a bloquear todo tipo de mensajes en la web y dejar de hacerle mantenimiento y actualizaciones, así respeto nuestro espacio y decisión... Y el día que volvamos a conectar y a ser los de antes, la reactivaré y la seguiremos construyendo juntos... 
-
-Para lo que necesites estoy... Si estas mal, necesitas descargar, charlar o simplemente necesitas volver a saber de mí, solo desbloqueame y ahi voy a estar...Un beso grande!!! y Feliz 2027!!! Te quiero!
-
-...
+export const INITIAL_MESSAGE = `Bienvenida Nati!!! Este es tu propio Sitio jaja!!
 
 En esta web vas a encontrar mi respuesta a tu carta, fotos y videos, publicaciones, juegos, ver destinos que compartimos, resolver la trivia, y hasta un chat para compartir mensajes.
 
