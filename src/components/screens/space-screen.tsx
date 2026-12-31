@@ -32,6 +32,7 @@ import {
   TRIVIA_BUTTON_LABEL,
 } from '@/constants/messages'
 import { MEN_TEST } from '@/constants/men-test'
+import { NATALI_TEST } from '@/constants/natali-test'
 import { SPACE_SECTION_IDS } from '@/constants/space-index'
 import { useMaxCandleScore } from '@/hooks/candle-scores/use-max-candle-score'
 import { useOtherInChat } from '@/hooks/chat/use-other-in-chat'
@@ -98,6 +99,11 @@ export function SpaceScreen() {
       <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
 
       <QuizSection quiz={MEN_TEST} />
+
+      {/* Separador entre las publicaciones y el texto del calendario. */}
+      <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
+
+      <QuizSection quiz={NATALI_TEST} />
 
       {/* Separador entre las publicaciones y el texto del calendario. */}
       <hr data-slot="gallery-divider" className="border-border my-6 w-full" />
