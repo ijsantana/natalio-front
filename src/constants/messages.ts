@@ -51,9 +51,13 @@ export const TRIVIA_BUTTON_LABEL = 'Trivia'
  * Mensaje de bienvenida visible en /espacio (misma tipografía/ancho que la carta).
  * Los párrafos se separan con una línea en blanco.
  */
-export const INITIAL_MESSAGE = `Bienvenida Nati!!!
+export const INITIAL_MESSAGE = `Bienvenida Nati!!! Este es tu propio Sitio. 
 
-Este es tu propio Sitio. Reordené toda la web para que sea más fácil de usar e interactiva.
+Me cuesta creer que está todo bien... Pero voy a respetar tu espacio para que superes la decepción... Espero que el día que quieras volver ya no sea tarde, y no cometas el mismo error que yo cuando me di cuenta lo que me pasaba...
+
+Como dije antes, era cuestión de soltarse y nada de esto importaría o tendría sentido... Seríamos solo nosotros... La incertidumbre y la indecisión nos llevan a esto...
+
+Voy a bloquear todo tipo de mensajes en la web y dejar de hacerle mantenimiento y actualizaciones, así respeto tu espacio y tu decisión... Y el día que decidas volver la reactivaré y la seguiremos construyendo juntos... Un beso grande!!!
 
 En esta web vas a encontrar mi respuesta a tu carta, fotos y videos, publicaciones, juegos, ver destinos que compartimos, resolver la trivia, y hasta un chat para compartir mensajes.
 

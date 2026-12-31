@@ -176,7 +176,7 @@ export function SpaceScreen() {
         type="button"
         size="icon"
         aria-label={otherInChat ? 'Chat. La otra persona está en el chat' : 'Chat'}
-        onClick={() => setChatOpen(true)}
+        disabled
         className="fixed right-[max(1rem,env(safe-area-inset-right))] bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 size-12 overflow-visible rounded-full shadow-lg"
       >
         <MessageCircle className="size-6" />
