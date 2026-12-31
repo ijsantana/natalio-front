@@ -61,7 +61,7 @@ Como dije antes, era cuestión de soltarse y nada de esto importaría o tendría
 
 Voy a bloquear todo tipo de mensajes en la web y dejar de hacerle mantenimiento y actualizaciones, así respeto tu espacio y tu decisión... Y el día que decidas volver la reactivaré y la seguiremos construyendo juntos... 
 
-Para lo que necesites estoy... Si estas mal o necesitas hablar, solo desbloqueame y ahi voy a estar...Un beso grande!!!
+Para lo que necesites estoy... Si estas mal, necesitas descargar, charlar o simplemente necesitas volver a saber de mí, solo desbloqueame y ahi voy a estar...Un beso grande!!!
 
 En esta web vas a encontrar mi respuesta a tu carta, fotos y videos, publicaciones, juegos, ver destinos que compartimos, resolver la trivia, y hasta un chat para compartir mensajes.
 
