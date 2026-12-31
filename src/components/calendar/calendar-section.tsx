@@ -158,7 +158,7 @@ export function CalendarSection() {
     <Card role="region" data-slot="calendar" aria-label="Calendario y planes">
       <div className="flex items-center justify-between gap-2">
         <CardTitle>Agenda de Natalia:</CardTitle>
-        <Button type="button" size="sm" onClick={() => setCreateOpen(true)}>
+        <Button type="button" size="sm" disabled>
           <Plus />
           Nuevo plan
         </Button>

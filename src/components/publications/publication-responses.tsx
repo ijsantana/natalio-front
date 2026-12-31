@@ -81,7 +81,6 @@ export function PublicationResponses({
           onKeyDown={(event) => {
             if (event.key === 'Enter') {
               event.preventDefault()
-              submit()
             }
           }}
         />
@@ -89,7 +88,7 @@ export function PublicationResponses({
           type="button"
           variant="ghost"
           size="sm"
-          disabled={create.isPending || draft.trim().length === 0}
+          disabled
           onClick={submit}
           className="text-primary shrink-0 font-semibold"
         >

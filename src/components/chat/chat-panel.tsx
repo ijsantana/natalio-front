@@ -106,14 +106,6 @@ export function ChatPanel({
 
   const handleSubmit = (event: React.FormEvent) => {
     event.preventDefault()
-    const text = draft.trim()
-    if (text === '') return
-    setDraft('')
-    nearBottomRef.current = true
-    send.mutate(text, {
-      // Si falla, el mensaje optimista se quita y devolvemos el texto al input.
-      onError: () => setDraft((current) => (current === '' ? text : current)),
-    })
   }
 
   const style = layout
@@ -202,7 +194,7 @@ export function ChatPanel({
             enterKeyHint="send"
             className="border-input bg-background focus-visible:ring-ring/50 h-11 min-w-0 flex-1 rounded-md border px-3 text-base outline-none focus-visible:ring-[3px]"
           />
-          <Button type="submit" size="icon" aria-label="Enviar" disabled={draft.trim() === ''}>
+          <Button type="submit" size="icon" aria-label="Enviar" disabled>
             {send.isPending ? <Loader2 className="animate-spin" /> : <Send />}
           </Button>
         </form>
