@@ -59,7 +59,9 @@ Espero que el día que quieras volver ya no sea tarde, y no cometas el mismo err
 
 Como dije antes, era cuestión de soltarse y nada de esto importaría o tendría sentido... Seríamos solo nosotros... La incertidumbre y la indecisión nos llevan a esto...
 
-Voy a bloquear todo tipo de mensajes en la web y dejar de hacerle mantenimiento y actualizaciones, así respeto tu espacio y tu decisión... Y el día que decidas volver la reactivaré y la seguiremos construyendo juntos... Un beso grande!!!
+Voy a bloquear todo tipo de mensajes en la web y dejar de hacerle mantenimiento y actualizaciones, así respeto tu espacio y tu decisión... Y el día que decidas volver la reactivaré y la seguiremos construyendo juntos... 
+
+Para lo que necesites estoy... Si estas mal o necesitas hablar, solo desbloqueame y ahi voy a estar...Un beso grande!!!
 
 En esta web vas a encontrar mi respuesta a tu carta, fotos y videos, publicaciones, juegos, ver destinos que compartimos, resolver la trivia, y hasta un chat para compartir mensajes.
 
