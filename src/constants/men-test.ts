@@ -322,5 +322,4 @@ export const MEN_TEST: QuizDefinition = {
   resultLabel: 'Tu nivel de pibardo es:',
   questions: MEN_TEST_QUESTIONS,
   questionCount: 15,
-  fixedFirstCount: 8,
 }

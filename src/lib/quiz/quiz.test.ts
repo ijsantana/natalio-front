@@ -58,13 +58,14 @@ describe('Test de pibardo', () => {
   const questions = Array.from({ length: 30 }, (_, i) => makeQuestion(['a'], `P${i}`))
   const quiz = { ...MEN_TEST, questions }
 
-  it('abre con las 8 primeras y completa hasta 15 con 7 aleatorias', () => {
+  it('elige 15 preguntas al azar, sin preferencias', () => {
     for (const random of [() => 0, () => 0.5, () => 0.99]) {
       const picked = buildQuizAttempt(quiz, random)
       expect(picked).toHaveLength(15)
       expect(new Set(picked).size).toBe(15)
-      expect(picked.slice(0, 8)).toEqual(questions.slice(0, 8))
+      expect(picked).toEqual(pickQuizQuestions(questions, 15, random))
     }
+    expect(buildQuizAttempt(quiz, () => 0)).not.toEqual(buildQuizAttempt(quiz, () => 0.99))
   })
 
   it('calcula el porcentaje sobre 150 puntos', () => {
