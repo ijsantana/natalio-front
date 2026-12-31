@@ -318,7 +318,7 @@ export const MEN_TEST: QuizDefinition = {
   id: 'men-test',
   title: 'Test del pibardo',
   description:
-    'Respondé 15 preguntas y descubrí qué porcentaje de pibardo tenés. Puede existir una o mas respuestas',
+    'Respondé 15 preguntas aleatorias y descubrí qué porcentaje de pibardo tenés. Puede existir una o mas respuestas',
   resultLabel: 'Tu nivel de pibardo es:',
   questions: MEN_TEST_QUESTIONS,
   questionCount: 15,

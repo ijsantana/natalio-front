@@ -265,7 +265,7 @@ export const NATALI_TEST: QuizDefinition = {
   id: 'natali-test',
   title: 'Natali quiz',
   description:
-    'Respondé 10 preguntas y descubrí cuánto sabés de Natali (Pueden existir más de una respuesta correcta). Cualquier queja o reclamo sobre las respuestas podes contactar a servicio del cliente.',
+    'Respondé 10 preguntas aleatorias y descubrí cuánto sabés de Natali (Pueden existir más de una respuesta correcta). Cualquier queja o reclamo sobre las respuestas podes contactar a servicio del cliente.',
   resultLabel: 'Tu nivel de Natalia es:',
   questions: NATALI_TEST_QUESTIONS,
   firstQuestionAlwaysLast: true,
