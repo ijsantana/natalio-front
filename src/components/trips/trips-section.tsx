@@ -30,7 +30,7 @@ export function TripsSection() {
           {TRIPS_TITLE}
         </h2>
         <p className="font-handwritten text-center text-2xl text-balance">{TRIPS_DESCRIPTION}</p>
-        <Button type="button" onClick={() => setCreateOpen(true)}>
+        <Button type="button" disabled>
           <Plus />
           {TRIP_ADD_LABEL}
         </Button>

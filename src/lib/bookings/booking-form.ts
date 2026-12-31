@@ -3,7 +3,7 @@ import { toBookingIso } from '@/lib/bookings/booking-utils'
 import type { CreateBookingBody } from '@/types/booking.types'
 
 export const PLACE_MAX_LENGTH = 200
-export const CONDITIONS_MAX_LENGTH = 1000
+export const CONDITIONS_MAX_LENGTH = 100
 
 /** Formulario del modal "Nuevo plan" (valores como los entregan los inputs). */
 export const createPlanFormSchema = z.object({
