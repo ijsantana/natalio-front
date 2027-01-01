@@ -9,7 +9,7 @@ import { registerCurrentUser } from '@/lib/users-api'
 export type GoogleSessionResult = { ok: true } | { ok: false; message: string }
 
 export const ACCESS_DENIED_MESSAGE =
-  'El usuario no tiene acceso a la web. Debe contactar al administrador'
+  'El usuario no se encuentra o el sitio fue dado de baja. Debe contactar al administrador.'
 
 function messageForRegisterError(error: unknown): string {
   if (error instanceof APIError && error.status === 403) {

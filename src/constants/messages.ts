@@ -29,10 +29,11 @@ export const HOME_PHOTO_ALT = 'Nosotros'
  * Imagen del header, visible en todas las pantallas (incluido el login). Puede ser la URL pública
  * de R2 o una ruta de `public/` (ej. '/header.png'). Vacía: se muestra un marco de reemplazo.
  */
-export const HEADER_IMAGE_URL = '/vaca.PNG'
+//export const HEADER_IMAGE_URL = '/vaca.PNG'
+export const HEADER_IMAGE_URL = ''
 
 /** Título fijo del header, visible en todas las pantallas. */
-export const APP_TITLE = 'Natalio-App'
+export const APP_TITLE = 'Null'
 
 /** Texto alternativo de la imagen del header. */
 export const HEADER_IMAGE_ALT = 'Vaquita de peluche'

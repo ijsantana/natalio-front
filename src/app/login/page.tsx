@@ -12,7 +12,8 @@ export default function LoginPage() {
   return (
     <main className="flex min-h-dvh items-center justify-center p-6">
       <div className="flex w-full max-w-sm flex-col items-stretch gap-4 text-center">
-        <h1 className="text-xl font-semibold">Solo se admite el acceso a Natalia Varela</h1>
+        {/*     <h1 className="text-xl font-semibold">Solo se admite el acceso a Natalia Varela</h1> */}
+        <h1 className="text-xl font-semibold">null</h1>
         <p className="text-muted-foreground text-sm">Ingresá con tu cuenta de Google</p>
 
         <GoogleSignInButton
